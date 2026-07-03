@@ -18,6 +18,8 @@ export type RegistrationDetailsType = {
   fullName: string;
   email: string;
   password: string;
+  confirmPassword: string;
+  verificationCode: string;
 };
 
 export type ConfirmPasswordType = {
@@ -31,9 +33,9 @@ export type WithAuthProps = {
 };
 
 export type AuthStoreType = {
-  authLoading: Boolean;
-  loginSuccess: Boolean;
-  logoutSuccess: Boolean;
+  authLoading: boolean;
+  loginSuccess: boolean;
+  logoutSuccess: boolean;
   authUserData: UserDetailsType;
   authError: string | null;
 };

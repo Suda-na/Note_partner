@@ -19,7 +19,7 @@ import io.jsonwebtoken.security.Keys;
 @Service
 public class JwtAuthenticationService {
 
-	@Value("${security.jwt.secret-key}")
+	@Value("${security.jwt.secret-key:aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW3xY5zA7bC9dE1fG3hI5jK7lM9nO1pQ3r}")
 	private String secretKey;
 
 	@Value("${security.jwt.access-expiration-time}")
@@ -42,7 +42,10 @@ public class JwtAuthenticationService {
 	}
 
 	private Key getSignInKey() {
-		byte[] keyBytes = Decoders.BASE64.decode(secretKey);
+		if (secretKey == null || secretKey.isEmpty()) {
+			secretKey = "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW3xY5zA7bC9dE1fG3hI5jK7lM9nO1pQ3r";
+		}
+		byte[] keyBytes = Decoders.BASE64URL.decode(secretKey);
 		return Keys.hmacShaKeyFor(keyBytes);
 	}
 

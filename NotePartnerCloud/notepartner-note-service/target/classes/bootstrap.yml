@@ -1,0 +1,119 @@
+spring:
+  application:
+    name: notepartner-note-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  cloud:
+    nacos:
+      # 注册中心
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+        namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+        group: NOTEPARTNER_GROUP
+
+      # 配置中心
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+        namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+        group: NOTEPARTNER_GROUP
+        file-extension: yml
+
+        # 共享配置（所有服务共用）
+        shared-configs:
+          - data-id: common-dev.yml
+            group: NOTEPARTNER_GROUP
+            refresh: true
+
+        # 动态刷新
+        refresh-enabled: true
+
+    # Sentinel 流量控制
+    sentinel:
+      transport:
+        dashboard: ${SENTINEL_DASHBOARD:localhost:8090}
+        port: 28722
+      eager: true
+      datasource:
+        flow:
+          nacos:
+            server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+            namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+            data-id: ${spring.application.name}-flow-rules.json
+            group-id: NOTEPARTNER_GROUP
+            rule-type: flow
+        degrade:
+          nacos:
+            server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+            namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+            data-id: ${spring.application.name}-degrade-rules.json
+            group-id: NOTEPARTNER_GROUP
+            rule-type: degrade
+
+# ===== Seata 分布式事务 =====
+seata:
+  enabled: false
+  application-id: ${spring.application.name}
+  tx-service-group: note-service-tx-group
+  service:
+    vgroup-mapping:
+      note-service-tx-group: default
+  registry:
+    type: nacos
+    nacos:
+      application: seata-server
+      server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+      namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+      group: NOTEPARTNER_GROUP
+      # Nacos 未开启鉴权，无需用户名密码
+      # username: nacos
+      # password: nacos
+  config:
+    type: nacos
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+      namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+      group: NOTEPARTNER_GROUP
+      data-id: seataServer.properties
+      # Nacos 未开启鉴权，无需用户名密码
+      # username: nacos
+      # password: nacos
+
+  # RM/TM 客户端行为与网络参数：缓解分支注册超时、空响应解析异常
+  client:
+    rm:
+      # 异步提交缓存上限
+      async-commit-buffer-limit: 10000
+      # 分支状态上报 TC 重试次数
+      report-retry-count: 5
+      # 全局锁重试策略
+      lock:
+        retry-interval: 10
+        retry-times: 30
+        retry-policy-branch-rollback-on-conflict: true
+    tm:
+      # 全局事务默认超时 60s（覆盖可能偏短的默认值）
+      default-global-transaction-timeout: 60000
+      # 全局提交/回滚重试次数
+      commit-retry-count: 5
+      rollback-retry-count: 5
+    undo:
+      # undo_log 序列化方式，与 Seata Server 保持一致
+      log-serialization: jackson
+      log-table: undo_log
+      data-validation: true
+
+  transport:
+    type: TCP
+    server: NIO
+    heartbeat: true
+    serialization: seata
+    compressor: none
+    # RM 请求 TC 超时（毫秒），覆盖日志中 15s 固定超时的来源
+    rpc-rm-request-timeout: 30000
+    # TM 请求 TC 超时（毫秒）
+    rpc-tm-request-timeout: 30000
+    # 关闭 RM 批量发送，避免批量模式下空响应/乱序导致的解析异常
+    enable-rm-client-batch-send-request: false
+    # TM 批量发送保持关闭
+    enable-tm-client-batch-send-request: false

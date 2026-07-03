@@ -1,0 +1,176 @@
+@import '../../scss/variables';
+@import '../../scss/mixins';
+
+.keyboard-shortcuts-dialog {
+  .MuiDialog-paper {
+    border-radius: $radius-xl;
+    max-height: 80vh;
+  }
+  
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $sp-4 $sp-6;
+    border-bottom: 1px solid $border-light;
+    
+    @include dark-mode {
+      border-bottom-color: $dark-border;
+    }
+    
+    .MuiTypography-h6 {
+      display: flex;
+      align-items: center;
+      gap: $sp-2;
+      font-weight: $fw-semibold;
+    }
+  }
+  
+  &__close {
+    color: $text-secondary;
+    
+    &:hover {
+      color: $text-primary;
+      background: $bg-hover;
+    }
+    
+    @include dark-mode {
+      color: $dark-text-secondary;
+      
+      &:hover {
+        color: $dark-text-primary;
+        background: $dark-bg-hover;
+      }
+    }
+  }
+  
+  &__content {
+    padding: $sp-4 $sp-6;
+  }
+  
+  &__footer {
+    margin-top: $sp-4;
+    padding-top: $sp-3;
+    border-top: 1px solid $border-light;
+    
+    @include dark-mode {
+      border-top-color: $dark-border;
+    }
+  }
+}
+
+.keyboard-shortcuts-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $sp-2;
+}
+
+.keyboard-shortcut-category {
+  margin-bottom: $sp-4;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.keyboard-shortcut-category-title {
+  font-weight: $fw-semibold;
+  color: $text-primary;
+  margin-bottom: $sp-2;
+  padding-bottom: $sp-1;
+  border-bottom: 1px solid $border-light;
+  
+  @include dark-mode {
+    color: $dark-text-primary;
+    border-bottom-color: $dark-border;
+  }
+}
+
+.keyboard-shortcut-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $sp-2 $sp-3;
+  border-radius: $radius-md;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background: $bg-hover;
+
+    @include dark-mode {
+      background: $dark-bg-hover;
+    }
+  }
+}
+
+.keyboard-shortcut-keys {
+  display: flex;
+  align-items: center;
+  gap: $sp-1;
+}
+
+.keyboard-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 $sp-2;
+  background: $bg-surface-variant;
+  border: 1px solid $border-default;
+  border-radius: $radius-sm;
+  font-family: $font-sans;
+  font-size: $fs-xs;
+  font-weight: $fw-medium;
+  color: $text-primary;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  
+  @include dark-mode {
+    background: $dark-bg-surface;
+    border-color: $dark-border;
+    color: $dark-text-primary;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+}
+
+.keyboard-separator {
+  color: $text-tertiary;
+  font-size: $fs-xs;
+  
+  @include dark-mode {
+    color: $dark-text-tertiary;
+  }
+}
+
+.keyboard-shortcut-description {
+  font-size: $fs-sm;
+  color: $text-secondary;
+  
+  @include dark-mode {
+    color: $dark-text-secondary;
+  }
+}
+
+// ──── 响应式 ────
+@media (max-width: 480px) {
+  .keyboard-shortcuts-dialog {
+    .MuiDialog-paper {
+      margin: $sp-2;
+      max-height: 90vh;
+    }
+    
+    &__title {
+      padding: $sp-3 $sp-4;
+    }
+    
+    &__content {
+      padding: $sp-3 $sp-4;
+    }
+  }
+  
+  .keyboard-shortcut-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $sp-2;
+  }
+}

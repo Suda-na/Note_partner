@@ -1,0 +1,242 @@
+@import '../../../scss/variables'; @import '../../../scss/mixins';
+
+.note-card-wrap {
+  position:relative;
+  background:$bg-surface;
+  border:1px solid $border-light;
+  border-radius:$radius-xl;
+  padding:$sp-5;
+  min-height:120px;
+  cursor:pointer;
+  transition:box-shadow $dur-normal $ease, transform $dur-normal $ease, border-color $dur-fast $ease;
+  animation:slideUp $dur-normal $ease both;
+  @include dark-mode {
+    background:$dark-bg-surface;
+    border-color:$dark-border;
+  }
+  &:hover {
+    box-shadow:$shadow-card-hover;
+    transform:translateY(-3px);
+    border-color:rgba($primary, 0.3);
+    .note-card-wrap__actions { opacity:1; transform:translateY(0); }
+    .note-card-wrap__pin { opacity:1; }
+  }
+  // 键盘选中状态（通过上下箭头选择）
+  &--keyboard-selected {
+    box-shadow:0 0 0 2px $primary, $shadow-card-hover;
+    transform:translateY(-3px);
+    border-color:$primary;
+    .note-card-wrap__actions { opacity:1; transform:translateY(0); }
+    .note-card-wrap__pin { opacity:1; }
+    @include dark-mode {
+      box-shadow:0 0 0 2px lighten($primary, 15%), $shadow-card-hover;
+      border-color:lighten($primary, 15%);
+    }
+  }
+}
+
+.note-card-wrap__header {
+  display:flex; align-items:flex-start; justify-content:space-between;
+  gap:$sp-2; margin-bottom:$sp-2;
+}
+.note-card-wrap__title {
+  font-size:$fs-base; font-weight:$fw-semibold; color:$text-primary;
+  line-height:1.4; flex:1; @include line-clamp(2); word-break:break-word;
+  border:none !important; outline:none !important; background:transparent; padding:0; margin:0;
+  width:100%; resize:none; box-shadow:none !important;
+}
+.note-card-wrap__pin {
+  opacity:0; transition:opacity $dur-fast;
+  background:none; border:none; padding:$sp-1; cursor:pointer;
+  color:$text-secondary; border-radius:$radius-sm;
+  @include dark-mode { color:$dark-text-secondary; }
+  &:hover { background:$bg-hover; @include dark-mode { background:$dark-bg-hover; } }
+  &--pinned { opacity:1; }
+}
+
+.note-card-wrap__text {
+  font-size:$fs-sm; color:$text-secondary; line-height:1.7;
+  @include line-clamp(6); word-break:break-word;
+  border:none !important; outline:none !important; background:transparent; padding:0; margin:0;
+  width:100%; resize:none; min-height:auto; max-height:200px; overflow:hidden; box-shadow:none !important;
+  // 隐藏浏览器默认滚动条（Windows 系统滚动条带上下箭头按钮）
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+  &::-webkit-scrollbar { display: none; }  /* Chrome/Safari */
+}
+
+.note-card-wrap__list-item {
+  display:flex; align-items:center; gap:$sp-2;
+  font-size:$fs-sm; color:$text-primary;
+  &--done { text-decoration:line-through; color:$text-tertiary; }
+  input[type="checkbox"] { width:16px; height:16px; accent-color:$primary; }
+}
+
+.note-card-wrap__chips {
+  display:flex; flex-wrap:wrap; gap:$sp-1; margin-top:$sp-2;
+}
+.note-card-wrap__chip {
+  display:inline-flex; align-items:center;
+  padding:3px $sp-2; background:$primary-50; border-radius:$radius-full;
+  font-size:$fs-xs; color:$primary; font-weight:$fw-medium;
+  transition:background $dur-fast;
+  @include dark-mode {
+    background:rgba($primary, 0.15);
+    color:$primary-light;
+  }
+}
+
+.note-card-wrap__reminder {
+  display:inline-flex; align-items:center; gap:$sp-1;
+  padding:$sp-1 $sp-2; background:$primary-50;
+  border-radius:$radius-sm; font-size:$fs-xs; color:$primary; font-weight:$fw-medium;
+  margin-top:$sp-2;
+  @include dark-mode {
+    background:rgba($primary, 0.15);
+    color:$primary-light;
+  }
+}
+
+.note-card-wrap__actions {
+  position:absolute; bottom:0; left:0; right:0;
+  display:flex; align-items:center; justify-content:space-around;
+  padding:$sp-2 $sp-1;
+  background:linear-gradient(to top, $bg-surface 60%, rgba($bg-surface, 0));
+  border-radius:0 0 $radius-xl $radius-xl;
+  opacity:0; transform:translateY(8px);
+  transition:all $dur-normal $ease;
+  z-index:20;
+  @include dark-mode {
+    background:linear-gradient(to top, $dark-bg-surface 60%, rgba($dark-bg-surface, 0));
+  }
+}
+.note-card-wrap__action-btn {
+  display:flex; align-items:center; justify-content:center;
+  width:32px; height:32px; border:none; background:transparent;
+  border-radius:$radius-sm; cursor:pointer; color:$text-secondary;
+  transition:all $dur-fast;
+  @include dark-mode { color:$dark-text-secondary; }
+  &:hover { background:$bg-hover; color:$text-primary; @include dark-mode { background:$dark-bg-hover; color:$dark-text-primary; } }
+  svg { font-size:18px; }
+}
+
+// ──── 网格视图特有样式 ────
+.note-grid .note-card-wrap {
+  &:hover {
+    z-index:2;
+  }
+}
+
+// ──── 置顶笔记指示 ────
+.note-card-wrap__pin--pinned {
+  .note-card-wrap__pin {
+    opacity:1;
+    color:$warning;
+  }
+}
+
+// ──── 归档笔记样式 ────
+.note-card-wrap--archived {
+  opacity:0.85;
+  &:hover {
+    border-color:$border-light;
+    @include dark-mode {
+      border-color:$dark-border;
+    }
+  }
+}
+
+// ──── Dropdown菜单样式 ────
+.note-card-wrap .dropdown-menu {
+  position:absolute;
+  z-index:1060;
+  min-width:160px;
+  padding:$sp-2 0;
+  background:$bg-surface;
+  border:1px solid $border-light;
+  border-radius:$radius-md;
+  box-shadow:0 8px 24px rgba(0,0,0,0.12);
+  @include dark-mode {
+    background:$dark-bg-surface;
+    border-color:$dark-border;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3);
+  }
+}
+
+// ──── 颜色选择弹窗（fixed定位）───
+.color-palette-popup {
+  animation:fadeInUp $dur-fast $ease both;
+  
+  &::before {
+    content:"";
+    position:absolute;
+    top:-6px;
+    left:80px;
+    width:12px;
+    height:12px;
+    background:#fff;
+    border-left:1px solid $border-light;
+    border-top:1px solid $border-light;
+    transform:rotate(45deg);
+  }
+  
+  @include dark-mode {
+    background:$dark-bg-surface;
+    border-color:$dark-border;
+    
+    &::before {
+      background:$dark-bg-surface;
+      border-color:$dark-border;
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(-8px) scale(0.96); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+
+// ──── 更多菜单（fixed定位）───
+.more-menu-popup {
+  animation:fadeInUp $dur-fast $ease both;
+  
+  .MuiMenuItem-root {
+    min-height:40px;
+    font-size:$fs-sm;
+    color:$text-primary;
+    
+    &:hover {
+      background-color:rgba($primary, 0.08);
+      color:$primary;
+      
+      @include dark-mode {
+        background-color:rgba($primary, 0.15);
+      }
+    }
+  }
+  
+  @include dark-mode {
+    background:$dark-bg-surface;
+    border-color:$dark-border;
+    
+    .MuiMenuItem-root {
+      color:$dark-text-primary;
+    }
+  }
+}
+
+// ──── 响应式：小屏幕适配 ────
+@media (max-width: 768px) {
+  .note-card-wrap {
+    padding: $sp-3;
+    min-height: 80px;
+  }
+  .note-card-wrap__actions {
+    padding: $sp-1;
+  }
+  .note-card-wrap__action-btn {
+    width: 28px;
+    height: 28px;
+    svg { font-size: 16px; }
+  }
+}

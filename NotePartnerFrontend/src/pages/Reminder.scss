@@ -1,0 +1,79 @@
+@import '../scss/variables';
+@import '../scss/mixins';
+
+/* ──── 提醒筛选 Tabs ──── */
+.reminder-tabs {
+  display: flex;
+  gap: $sp-2;
+  padding: $sp-4 $sp-4 $sp-3;
+  border-bottom: 1px solid $border-light;
+  margin-bottom: $sp-2;
+
+  @include dark-mode {
+    border-bottom-color: $dark-border;
+  }
+}
+
+.reminder-tabs__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: $radius-full;
+  background: transparent;
+  color: $text-secondary;
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  font-family: $font-sans;
+  cursor: pointer;
+  transition: all $dur-fast $ease;
+  white-space: nowrap;
+  user-select: none;
+
+  &:hover {
+    background: $bg-hover;
+    color: $text-primary;
+  }
+
+  &.active {
+    background: $primary;
+    color: $text-inverse;
+    box-shadow: 0 2px 8px rgba($primary, 0.3);
+
+    &:hover {
+      background: $primary-dark;
+      color: $text-inverse;
+    }
+  }
+
+  // 图标适配
+  svg {
+    font-size: 16px;
+  }
+
+  // 计数标签
+  span {
+    font-size: $fs-xs;
+    opacity: 0.85;
+    font-weight: $fw-normal;
+  }
+
+  @include dark-mode {
+    color: $dark-text-secondary;
+
+    &:hover {
+      background: $dark-bg-hover;
+      color: $dark-text-primary;
+    }
+
+    &.active {
+      background: $primary;
+      color: $text-inverse;
+
+      &:hover {
+        background: $primary-light;
+      }
+    }
+  }
+}

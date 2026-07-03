@@ -5,15 +5,53 @@ import {
 } from "@mui/material/styles";
 import ThemeContext from "contexts/ThemeContext";
 import { ThemeContextProps } from "global";
-import React, { ReactNode, useMemo, useState } from "react";
+import React, { ReactNode, useCallback, useEffect, useMemo, useState } from "react";
+
+const getInitialTheme = (): boolean => {
+  const saved = localStorage.getItem('theme');
+  if (saved) return saved === 'dark';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+};
+
+const applyTheme = (isDark: boolean) => {
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+};
 
 const ThemeProvider = ({ children }: ThemeContextProps): ReactNode => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(getInitialTheme);
 
-  // Function to toggle the theme
-  const toggleTheme = () => {
-    setIsDarkMode((prevMode) => !prevMode);
-  };
+  // 初始化时立即应用主题，避免闪烁
+  useEffect(() => {
+    applyTheme(isDarkMode);
+  }, [isDarkMode]);
+
+  // 监听系统主题变化（仅当用户未手动设置时跟随）
+  useEffect(() => {
+    const mql = window.matchMedia('(prefers-color-scheme: dark)');
+    const handler = (e: MediaQueryListEvent) => {
+      if (!localStorage.getItem('theme')) {
+        setIsDarkMode(e.matches);
+        applyTheme(e.matches);
+      }
+    };
+    mql.addEventListener('change', handler);
+    return () => mql.removeEventListener('change', handler);
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setIsDarkMode(prev => {
+      const next = !prev;
+      if (document.startViewTransition) {
+        document.startViewTransition(() => {
+          applyTheme(next);
+        });
+      } else {
+        applyTheme(next);
+      }
+      return next;
+    });
+  }, []);
 
   // Define the theme based on the current state
   const theme = useMemo(
@@ -57,7 +95,7 @@ const ThemeProvider = ({ children }: ThemeContextProps): ReactNode => {
       isDarkMode,
       toggleTheme,
     }),
-    [isDarkMode]
+    [isDarkMode, toggleTheme]
   );
 
   return (

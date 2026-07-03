@@ -2,8 +2,8 @@ import { CreateLabelType, UpdateLabelType } from "labeltypes";
 
 export const initialCreateLabelValue: CreateLabelType = {
   labelName: "",
-  createdAt: "",
-  updatedAt: "",
+  createdAt: null,
+  updatedAt: null,
   important: false,
 };
 
@@ -17,6 +17,9 @@ export const hasLabelChanged = (
   oldLabelValues: UpdateLabelType
 ): boolean => {
   if (newLabelValues.labelName !== oldLabelValues.labelName) {
+    return true;
+  }
+  if (newLabelValues.important !== oldLabelValues.important) {
     return true;
   }
   return false;

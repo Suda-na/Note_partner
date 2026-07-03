@@ -1,0 +1,159 @@
+@import '../../scss/variables';
+@import '../../scss/mixins';
+
+// ──── 骨架屏基础样式 ────
+.skeleton {
+  background: linear-gradient(90deg, $gray-200 25%, $gray-100 50%, $gray-200 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: $radius-sm;
+  
+  @include dark-mode {
+    background: linear-gradient(90deg, $gray-800 25%, $gray-700 50%, $gray-800 75%);
+    background-size: 200% 100%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// ──── 骨架屏变体 ────
+.skeleton-text {
+  height: 14px;
+  margin-bottom: $sp-2;
+  width: 100%;
+  
+  &.short {
+    width: 60%;
+  }
+}
+
+.skeleton-title {
+  height: 20px;
+  margin-bottom: $sp-3;
+  width: 70%;
+}
+
+.skeleton-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  
+  &.large {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+.skeleton-thumbnail {
+  width: 100%;
+  height: 200px;
+  border-radius: $radius-md;
+}
+
+.skeleton-chip {
+  height: 24px;
+  width: 60px;
+  border-radius: $radius-full;
+  display: inline-block;
+  margin-right: $sp-1;
+}
+
+// ──── 笔记卡片骨架屏 ────
+.note-card-skeleton {
+  background: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-xl;
+  padding: $sp-5;
+  min-height: 120px;
+  
+  @include dark-mode {
+    background: $dark-bg-surface;
+    border-color: $dark-border;
+  }
+  
+  .skeleton-chips {
+    margin-top: $sp-3;
+    display: flex;
+    gap: $sp-1;
+  }
+}
+
+// ──── 笔记列表骨架屏 ────
+.note-list-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-3;
+  padding: $sp-4;
+}
+
+// ──── 侧边栏骨架屏 ────
+.sidebar-skeleton {
+  padding: $sp-2;
+  
+  .sidebar-item {
+    height: 40px;
+    margin: $sp-1 0;
+    border-radius: $radius-full;
+    
+    &.active {
+      width: 80%;
+    }
+  }
+}
+
+// ──── 个人资料骨架屏 ────
+.profile-skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $sp-6;
+  gap: $sp-3;
+}
+
+// ──── 卡片骨架屏 ────
+.skeleton-card {
+  background: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  
+  @include dark-mode {
+    background: $dark-bg-surface;
+    border-color: $dark-border;
+  }
+  
+  .skeleton-card-image {
+    height: 160px;
+    border-radius: 0;
+  }
+  
+  .skeleton-card-content {
+    padding: $sp-4;
+  }
+}
+
+// ──── 骨架屏组 ────
+.skeleton-group {
+  display: flex;
+  flex-direction: column;
+  gap: $sp-3;
+}
+
+// ──── 减少动画 ────
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: $gray-200;
+    
+    @include dark-mode {
+      background: $gray-800;
+    }
+  }
+}

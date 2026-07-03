@@ -1,31 +1,56 @@
 package com.notepartner.configuration;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
-import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.datatype.hibernate6.Hibernate6Module;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.fasterxml.jackson.datatype.jsr310.deser.LocalDateTimeDeserializer;
+
+import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class JacksonConfig {
 
-    private static final String DATE_TIME_FORMAT = "yyyy-MM-dd'T'HH:mm:ss";
-
     @Bean
-    public ObjectMapper objectMapper() {
-        ObjectMapper mapper = new ObjectMapper();
+    public Jackson2ObjectMapperBuilderCustomizer jsonCustomizer() {
+        return builder -> builder.modules(
+                createLenientJavaTimeModule(),
+                new Hibernate6Module()
+        );
+    }
+
+    /**
+     * 创建宽容的 JavaTimeModule：空字符串转为 null，避免前端发送 "" 导致反序列化失败
+     */
+    private JavaTimeModule createLenientJavaTimeModule() {
         JavaTimeModule module = new JavaTimeModule();
-        LocalDateTimeSerializer serializer = new LocalDateTimeSerializer(DateTimeFormatter.ofPattern(DATE_TIME_FORMAT));
-        LocalDateTimeDeserializer deserializer = new LocalDateTimeDeserializer(DateTimeFormatter.ofPattern(DATE_TIME_FORMAT));
-        module.addSerializer(LocalDateTime.class, serializer);
-        module.addDeserializer(LocalDateTime.class, deserializer);
-        mapper.registerModule(module);
-        mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-        return mapper;
+        module.addDeserializer(LocalDateTime.class, new LenientLocalDateTimeDeserializer());
+        return module;
+    }
+
+    /**
+     * 自定义 LocalDateTime 反序列化器：
+     * - 空字符串 → null
+     * - 其他情况委托给标准 LocalDateTimeDeserializer
+     */
+    static class LenientLocalDateTimeDeserializer extends JsonDeserializer<LocalDateTime> {
+        private final LocalDateTimeDeserializer defaultDeserializer = new LocalDateTimeDeserializer(
+                DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+
+        @Override
+        public LocalDateTime deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
+            String value = p.getValueAsString();
+            if (value == null || value.trim().isEmpty()) {
+                return null;
+            }
+            return defaultDeserializer.deserialize(p, ctxt);
+        }
     }
 }

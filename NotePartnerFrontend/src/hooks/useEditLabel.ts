@@ -1,8 +1,11 @@
+
 import { labelsApi } from "api/labelsApi";
 import { UpdateLabelCardPropsType, UpdateLabelType } from "labeltypes";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "redux/store";
+import { useToast } from "contexts/ToastContext";
+import { extractErrorMessage } from "utility/reduxutils/errorUtils";
 import {
   hasLabelChanged,
   initialLabelValue,
@@ -14,19 +17,20 @@ import {
 } from "../redux/labels/labelSlice";
 
 const useEditLabel = ({ label, index }: UpdateLabelCardPropsType) => {
-  const [isEditOn, setIsEditOn] = useState<Boolean>(false);
+  const [isEditOn, setIsEditOn] = useState<boolean>(false);
   const [labelData, setLabelData] =
     useState<UpdateLabelType>(initialLabelValue);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const dispatch = useDispatch<AppDispatch>();
+  const toast = useToast();
 
   const handleCloseClick = useCallback(() => {
     setLabelData((prevValues) => ({
       ...prevValues,
       labelName: label.labelName,
-      isImportant: label.important,
+      important: label.important,
     }));
     setIsEditOn(false);
   }, [label.important, label.labelName]);
@@ -71,10 +75,14 @@ const useEditLabel = ({ label, index }: UpdateLabelCardPropsType) => {
 
   const dispatchDeleteLabel = () => {
     const id = labelData.id;
-    dispatch(deleteLabel(id)).then(() => {
-      dispatch(deleteCurrentLabel(index));
-      dispatch(labelsApi.util.invalidateTags(["Labels"]));
-    });
+    dispatch(deleteLabel(id))
+      .then(() => {
+        dispatch(deleteCurrentLabel(id));
+        dispatch(labelsApi.util.invalidateTags(["Labels"]));
+      })
+      .catch((error) => {
+        toast.error("删除标签失败：" + extractErrorMessage(error));
+      });
   };
 
   const dispatchImportantUpdate = () => {
@@ -82,13 +90,17 @@ const useEditLabel = ({ label, index }: UpdateLabelCardPropsType) => {
       ...labelData,
       important: !labelData.important,
     };
-    dispatch(updateLabel(updatedValues)).then(() => {
-      dispatch(updateCurrentLabel(index));
-      dispatch(labelsApi.util.invalidateTags(["Labels"]));
-    });
+    dispatch(updateLabel(updatedValues))
+      .then(() => {
+        dispatch(updateCurrentLabel(labelData.id));
+        dispatch(labelsApi.util.invalidateTags(["Labels"]));
+      })
+      .catch((error) => {
+        toast.error("更新标签失败：" + extractErrorMessage(error));
+      });
   };
 
-  const handleChange = (event: { target: { value: any } }) => {
+  const handleChange = (event: { target: { value: string } }) => {
     const { value } = event.target;
     setLabelData((prevValues) => ({
       ...prevValues,
@@ -116,7 +128,7 @@ const useEditLabel = ({ label, index }: UpdateLabelCardPropsType) => {
     };
     if (checkForLabelChange())
       dispatch(updateLabel(updatedValues)).then(() => {
-        dispatch(updateCurrentLabel(index));
+        dispatch(updateCurrentLabel(labelData.id));
         dispatch(labelsApi.util.invalidateTags(["Labels"]));
         handleCloseClick();
       });

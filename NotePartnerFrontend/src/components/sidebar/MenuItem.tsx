@@ -1,33 +1,25 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { MenuItemPropsType } from "sidebartypes";
 
 const MenuItem = (props: MenuItemPropsType) => {
   const { itemProps, active, onMenuItemClick } = props;
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    onMenuItemClick();
+    navigate(itemProps.path);
+  };
+
   return (
-    <Link to={`${itemProps.path}`} style={{ textDecoration: "none" }}>
-      <button
-        className={`list-group-item list-group-item-action border-0 rounded-5 ${active} `}
-        onClick={onMenuItemClick}
-        style={{
-          background:
-            active !== "custom-hover-bg"
-              ? "linear-gradient(90deg, #FFCCE5, #D9D1FF)"
-              : "",
-        }}
-      >
-        <div className="container text-center">
-          <div className="row d-flex">
-            <div className=" col-2 d-flex justify-content-sm-start">
-              {itemProps.iconSrc && React.createElement(itemProps.iconSrc)}
-            </div>
-            <div className="col-8 d-flex justify-content-start mx-3">
-              <span className="">{itemProps.name}</span>
-            </div>
-          </div>
-        </div>
-      </button>
-    </Link>
+    <button
+      className={`sidebar-item ${active ? 'sidebar-item--active' : ''}`}
+      onClick={handleClick}
+      aria-label={itemProps.name}
+    >
+      <span className="sidebar-item__icon">{itemProps.iconSrc && React.createElement(itemProps.iconSrc)}</span>
+      <span className="sidebar-item__label">{itemProps.name}</span>
+    </button>
   );
 };
 

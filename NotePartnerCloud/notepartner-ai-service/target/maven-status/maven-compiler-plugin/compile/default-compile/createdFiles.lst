@@ -1,0 +1,17 @@
+com\notepartner\ai\dto\KeywordRuleDTO$KeywordRuleDTOBuilder.class
+com\notepartner\ai\controller\AIController.class
+com\notepartner\ai\dto\AiRequest.class
+com\notepartner\ai\entity\AiUsageLog.class
+com\notepartner\ai\service\AIService.class
+com\notepartner\ai\config\SecurityConfig.class
+com\notepartner\ai\feign\AdminConfigFeignClient.class
+com\notepartner\ai\repository\AiUsageLogRepository.class
+com\notepartner\ai\dto\KeywordRuleDTO.class
+com\notepartner\ai\feign\AdminKeywordRuleFeignClient.class
+com\notepartner\ai\service\AIService$AiResult.class
+com\notepartner\ai\AiServiceApplication.class
+com\notepartner\ai\service\AIService$AiConfigSnapshot.class
+com\notepartner\ai\config\RestClientConfig.class
+com\notepartner\ai\controller\AdminAiDataController.class
+com\notepartner\ai\entity\AiUsageLog$AiUsageLogBuilder.class
+com\notepartner\ai\dto\AiResponse.class

@@ -30,7 +30,7 @@ public class Utils {
     }
 
     public enum Status {
-        ACTIVE, INACTIVE;
+        ACTIVE, INACTIVE, PENDING, REJECTED;
 
         public static Status findByName(String name) {
             for (Status status : values()) {
@@ -39,6 +39,27 @@ public class Utils {
                 }
             }
             return null;
+        }
+
+        /**
+         * 检查用户是否可以登录
+         */
+        public boolean canLogin() {
+            return this == ACTIVE;
+        }
+
+        /**
+         * 检查用户是否需要审批
+         */
+        public boolean isPending() {
+            return this == PENDING;
+        }
+
+        /**
+         * 检查用户是否被拒绝
+         */
+        public boolean isRejected() {
+            return this == REJECTED;
         }
     }
 

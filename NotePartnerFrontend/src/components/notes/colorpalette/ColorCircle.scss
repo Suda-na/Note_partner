@@ -1,0 +1,41 @@
+.color-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #d0d0d0;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+
+  &:hover {
+    transform: scale(1.15);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &--selected {
+    border-width: 2.5px;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.12);
+    transform: scale(1.08);
+
+    &:hover {
+      transform: scale(1.15);
+    }
+  }
+
+  &__check {
+    position: absolute;
+    font-size: 16px !important;
+    color: #fff;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+    pointer-events: none;
+  }
+}

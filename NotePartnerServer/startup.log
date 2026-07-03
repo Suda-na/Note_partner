@@ -1,0 +1,639 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.notepartner:NotePartner >---------------------
+[INFO] Building NotePartner 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.2.5:run (default-cli) > test-compile @ NotePartner >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ NotePartner ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ NotePartner ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 108 source files with javac [debug release 17] to target\classes
+[INFO] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/AdminService.java: d:\codeblock\Note_partner\NotePartnerServer\src\main\java\com\notepartner\services\AdminService.java使用或覆盖了已过时的 API。
+[INFO] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/AdminService.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/AdminService.java: d:\codeblock\Note_partner\NotePartnerServer\src\main\java\com\notepartner\services\AdminService.java使用了未经检查或不安全的操作。
+[INFO] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/AdminService.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/controllers/AdminController.java:[233,48] 已在类 com.notepartner.controllers.AdminController中定义了方法 trashNote(java.lang.Long,com.notepartner.entities.User)
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[97,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[100,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[129,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[132,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[160,39] 找不到符号
+  符号:   方法 getCommonNote()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[163,31] 找不到符号
+  符号:   方法 getCreatedBy()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[163,68] 找不到符号
+  符号:   方法 getCreatedBy()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[169,43] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[169,65] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[170,17] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[171,51] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[171,73] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[173,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[180,33] 找不到符号
+  符号:   方法 getNoteList()
+  位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[181,37] 找不到符号
+  符号:   方法 setNoteList(java.util.ArrayList<java.lang.Object>)
+  位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[183,29] 找不到符号
+  符号:   方法 getNoteList()
+  位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[186,31] 找不到符号
+  符号:   方法 getCollaboratorList()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[187,35] 找不到符号
+  符号:   方法 setCollaboratorList(java.util.ArrayList<java.lang.Object>)
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[189,27] 找不到符号
+  符号:   方法 getCollaboratorList()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[193,37] 找不到符号
+  符号:   方法 setCommonNote(com.notepartner.entities.Note)
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[194,37] 找不到符号
+  符号:   方法 setUser(com.notepartner.entities.User)
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[195,37] 找不到符号
+  符号:   方法 setRole(com.notepartner.utility.Utils.Role)
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[196,73] 找不到符号
+  符号:   方法 getSpecificNoteList()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[201,35] 找不到符号
+  符号:   方法 setSpecificNoteList(java.util.List<com.notepartner.entities.SpecificNote>)
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[203,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[206,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[225,39] 找不到符号
+  符号:   方法 getCommonNote()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[228,31] 找不到符号
+  符号:   方法 getCollaboratorList()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[229,35] 找不到符号
+  符号:   方法 getCollaboratorList()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[231,33] 找不到符号
+  符号:   方法 getNoteList()
+  位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[232,37] 找不到符号
+  符号:   方法 getNoteList()
+  位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[232,93] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[240,68] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 collabNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[241,80] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[241,102] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[242,94] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[243,43] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[252,17] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[252,77] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[257,72] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[267,102] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 currentUserNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[269,51] 找不到符号
+  符号:   方法 getCommonNote()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 fullNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[282,33] 找不到符号
+  符号:   方法 getLabelSet()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[285,37] 找不到符号
+  符号:   方法 setLabelSet(java.util.Set<com.notepartner.entities.Label>)
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[287,37] 找不到符号
+  符号:   方法 getLabelSet()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[290,34] 找不到符号
+  符号:   方法 getNoteList()
+  位置: 类型为com.notepartner.entities.Label的变量 label
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[291,38] 找不到符号
+  符号:   方法 getNoteList()
+  位置: 类型为com.notepartner.entities.Label的变量 label
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[295,38] 找不到符号
+  符号:   方法 setNoteList(java.util.List<com.notepartner.entities.SpecificNote>)
+  位置: 类型为com.notepartner.entities.Label的变量 label
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[298,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[301,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[321,51] 找不到符号
+  符号:   方法 getLabelSet()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[323,46] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Label的变量 label
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[325,29] 找不到符号
+  符号:   方法 setLabelSet(java.util.Set<com.notepartner.entities.Label>)
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[327,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[330,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[342,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[356,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[400,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[413,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[426,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[439,25] 找不到符号
+  符号:   变量 log
+  位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[495,81] 方法引用无效
+  找不到符号
+    符号:   方法 getId()
+    位置: 类 com.notepartner.entities.SpecificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[496,87] 找不到符号
+  符号:   方法 getCommonNote()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[496,120] 不兼容的类型: 推论变量 T 具有不兼容的上限
+    等式约束条件：java.lang.Long
+    下限：java.lang.Object
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[524,41] 找不到符号
+  符号:   方法 getCommonNote()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[528,77] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[531,71] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[533,91] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[534,100] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[535,101] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[536,35] 找不到符号
+  符号:   方法 builder()
+  位置: 类 com.notepartner.dto.NoteListDto
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[537,49] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[538,44] 找不到符号
+  符号:   方法 getTitle()
+  位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[539,62] 找不到符号
+  符号:   方法 getContent()
+  位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[540,52] 找不到符号
+  符号:   方法 getColor()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[541,55] 找不到符号
+  符号:   方法 isPinned()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[542,57] 找不到符号
+  符号:   方法 isArchived()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[543,56] 找不到符号
+  符号:   方法 isTrashed()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[544,55] 找不到符号
+  符号:   方法 getReminder()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[545,48] 找不到符号
+  符号:   方法 getCreatedBy()
+  位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[545,78] 找不到符号
+  符号:   方法 getCreatedBy()
+  位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[546,48] 找不到符号
+  符号:   方法 getCreatedAt()
+  位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[547,48] 找不到符号
+  符号:   方法 getUpdatedAt()
+  位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[559,31] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[560,36] 找不到符号
+  符号:   方法 getContent()
+  位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[561,33] 找不到符号
+  符号:   方法 isDone()
+  位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[562,39] 找不到符号
+  符号:   方法 getOrderIndex()
+  位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[563,38] 找不到符号
+  符号:   方法 getCreatedAt()
+  位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[564,38] 找不到符号
+  符号:   方法 getUpdatedAt()
+  位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[579,38] 方法引用无效
+  找不到符号
+    符号:   方法 getId()
+    位置: 类 com.notepartner.entities.SpecificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[581,46] 找不到符号
+  符号:   方法 getCommonNote()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[581,79] 不兼容的类型: 推论变量 T 具有不兼容的上限
+    等式约束条件：java.lang.Long
+    下限：java.lang.Object
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[612,66] 找不到符号
+  符号:   方法 getId()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[613,75] 找不到符号
+  符号:   方法 getCommonNote()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[614,70] 找不到符号
+  符号:   方法 getCommonNote()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[615,64] 找不到符号
+  符号:   方法 getCommonNote()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[624,55] 找不到符号
+  符号:   方法 getCommonNote()
+  位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[626,35] 找不到符号
+  符号:   方法 setUpdatedAt(java.time.LocalDateTime)
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[631,35] 找不到符号
+  符号:   方法 setUpdatedBy(com.notepartner.entities.User)
+  位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[INFO] 100 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.058 s
+[INFO] Finished at: 2026-06-23T10:54:32+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project NotePartner: Compilation failure: Compilation failure: 
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/controllers/AdminController.java:[233,48] 已在类 com.notepartner.controllers.AdminController中定义了方法 trashNote(java.lang.Long,com.notepartner.entities.User)
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[97,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[100,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[129,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[132,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[160,39] 找不到符号
+[ERROR]   符号:   方法 getCommonNote()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[163,31] 找不到符号
+[ERROR]   符号:   方法 getCreatedBy()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[163,68] 找不到符号
+[ERROR]   符号:   方法 getCreatedBy()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[169,43] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[169,65] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[170,17] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[171,51] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[171,73] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[173,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[180,33] 找不到符号
+[ERROR]   符号:   方法 getNoteList()
+[ERROR]   位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[181,37] 找不到符号
+[ERROR]   符号:   方法 setNoteList(java.util.ArrayList<java.lang.Object>)
+[ERROR]   位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[183,29] 找不到符号
+[ERROR]   符号:   方法 getNoteList()
+[ERROR]   位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[186,31] 找不到符号
+[ERROR]   符号:   方法 getCollaboratorList()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[187,35] 找不到符号
+[ERROR]   符号:   方法 setCollaboratorList(java.util.ArrayList<java.lang.Object>)
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[189,27] 找不到符号
+[ERROR]   符号:   方法 getCollaboratorList()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[193,37] 找不到符号
+[ERROR]   符号:   方法 setCommonNote(com.notepartner.entities.Note)
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[194,37] 找不到符号
+[ERROR]   符号:   方法 setUser(com.notepartner.entities.User)
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[195,37] 找不到符号
+[ERROR]   符号:   方法 setRole(com.notepartner.utility.Utils.Role)
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[196,73] 找不到符号
+[ERROR]   符号:   方法 getSpecificNoteList()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[201,35] 找不到符号
+[ERROR]   符号:   方法 setSpecificNoteList(java.util.List<com.notepartner.entities.SpecificNote>)
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[203,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[206,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[225,39] 找不到符号
+[ERROR]   符号:   方法 getCommonNote()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[228,31] 找不到符号
+[ERROR]   符号:   方法 getCollaboratorList()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[229,35] 找不到符号
+[ERROR]   符号:   方法 getCollaboratorList()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[231,33] 找不到符号
+[ERROR]   符号:   方法 getNoteList()
+[ERROR]   位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[232,37] 找不到符号
+[ERROR]   符号:   方法 getNoteList()
+[ERROR]   位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[232,93] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[240,68] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 collabNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[241,80] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[241,102] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[242,94] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[243,43] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[252,17] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[252,77] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.User的变量 collaborator
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[257,72] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[267,102] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 currentUserNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[269,51] 找不到符号
+[ERROR]   符号:   方法 getCommonNote()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 fullNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[282,33] 找不到符号
+[ERROR]   符号:   方法 getLabelSet()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[285,37] 找不到符号
+[ERROR]   符号:   方法 setLabelSet(java.util.Set<com.notepartner.entities.Label>)
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[287,37] 找不到符号
+[ERROR]   符号:   方法 getLabelSet()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[290,34] 找不到符号
+[ERROR]   符号:   方法 getNoteList()
+[ERROR]   位置: 类型为com.notepartner.entities.Label的变量 label
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[291,38] 找不到符号
+[ERROR]   符号:   方法 getNoteList()
+[ERROR]   位置: 类型为com.notepartner.entities.Label的变量 label
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[295,38] 找不到符号
+[ERROR]   符号:   方法 setNoteList(java.util.List<com.notepartner.entities.SpecificNote>)
+[ERROR]   位置: 类型为com.notepartner.entities.Label的变量 label
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[298,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[301,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[321,51] 找不到符号
+[ERROR]   符号:   方法 getLabelSet()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[323,46] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Label的变量 label
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[325,29] 找不到符号
+[ERROR]   符号:   方法 setLabelSet(java.util.Set<com.notepartner.entities.Label>)
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[327,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[330,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[342,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[356,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[400,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[413,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[426,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[439,25] 找不到符号
+[ERROR]   符号:   变量 log
+[ERROR]   位置: 类 com.notepartner.services.NoteService
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[495,81] 方法引用无效
+[ERROR]   找不到符号
+[ERROR]     符号:   方法 getId()
+[ERROR]     位置: 类 com.notepartner.entities.SpecificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[496,87] 找不到符号
+[ERROR]   符号:   方法 getCommonNote()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[496,120] 不兼容的类型: 推论变量 T 具有不兼容的上限
+[ERROR]     等式约束条件：java.lang.Long
+[ERROR]     下限：java.lang.Object
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[524,41] 找不到符号
+[ERROR]   符号:   方法 getCommonNote()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[528,77] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[531,71] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[533,91] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[534,100] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[535,101] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[536,35] 找不到符号
+[ERROR]   符号:   方法 builder()
+[ERROR]   位置: 类 com.notepartner.dto.NoteListDto
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[537,49] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[538,44] 找不到符号
+[ERROR]   符号:   方法 getTitle()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[539,62] 找不到符号
+[ERROR]   符号:   方法 getContent()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[540,52] 找不到符号
+[ERROR]   符号:   方法 getColor()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[541,55] 找不到符号
+[ERROR]   符号:   方法 isPinned()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[542,57] 找不到符号
+[ERROR]   符号:   方法 isArchived()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[543,56] 找不到符号
+[ERROR]   符号:   方法 isTrashed()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[544,55] 找不到符号
+[ERROR]   符号:   方法 getReminder()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[545,48] 找不到符号
+[ERROR]   符号:   方法 getCreatedBy()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[545,78] 找不到符号
+[ERROR]   符号:   方法 getCreatedBy()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[546,48] 找不到符号
+[ERROR]   符号:   方法 getCreatedAt()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[547,48] 找不到符号
+[ERROR]   符号:   方法 getUpdatedAt()
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 note
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[559,31] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[560,36] 找不到符号
+[ERROR]   符号:   方法 getContent()
+[ERROR]   位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[561,33] 找不到符号
+[ERROR]   符号:   方法 isDone()
+[ERROR]   位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[562,39] 找不到符号
+[ERROR]   符号:   方法 getOrderIndex()
+[ERROR]   位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[563,38] 找不到符号
+[ERROR]   符号:   方法 getCreatedAt()
+[ERROR]   位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[564,38] 找不到符号
+[ERROR]   符号:   方法 getUpdatedAt()
+[ERROR]   位置: 类型为com.notepartner.entities.ListItems的变量 item
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[579,38] 方法引用无效
+[ERROR]   找不到符号
+[ERROR]     符号:   方法 getId()
+[ERROR]     位置: 类 com.notepartner.entities.SpecificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[581,46] 找不到符号
+[ERROR]   符号:   方法 getCommonNote()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[581,79] 不兼容的类型: 推论变量 T 具有不兼容的上限
+[ERROR]     等式约束条件：java.lang.Long
+[ERROR]     下限：java.lang.Object
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[612,66] 找不到符号
+[ERROR]   符号:   方法 getId()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[613,75] 找不到符号
+[ERROR]   符号:   方法 getCommonNote()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[614,70] 找不到符号
+[ERROR]   符号:   方法 getCommonNote()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[615,64] 找不到符号
+[ERROR]   符号:   方法 getCommonNote()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 sn
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[624,55] 找不到符号
+[ERROR]   符号:   方法 getCommonNote()
+[ERROR]   位置: 类型为com.notepartner.entities.SpecificNote的变量 specificNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[626,35] 找不到符号
+[ERROR]   符号:   方法 setUpdatedAt(java.time.LocalDateTime)
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] /d:/codeblock/Note_partner/NotePartnerServer/src/main/java/com/notepartner/services/NoteService.java:[631,35] 找不到符号
+[ERROR]   符号:   方法 setUpdatedBy(com.notepartner.entities.User)
+[ERROR]   位置: 类型为com.notepartner.entities.Note的变量 commonNote
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

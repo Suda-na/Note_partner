@@ -1,4 +1,5 @@
 import {
+  CONFIRM_PWD_RQD,
   EMAIL_REGEX,
   EMAIL_RQD,
   EMAIL_WARN,
@@ -38,10 +39,22 @@ export const validateConfirmPassword = (
   password: string,
   confirmPassword: string
 ): string => {
-  if (!password) {
-    return "Confirm " + PWD_RQD;
+  if (!confirmPassword) {
+    return CONFIRM_PWD_RQD;
   } else if (password !== confirmPassword) {
     return PWD_NOT_MATCH;
+  }
+  return "";
+};
+
+export const VERIFICATION_CODE_RQD = "请输入验证码";
+export const VERIFICATION_CODE_WARN = "验证码必须为6位数字";
+
+export const validateVerificationCode = (code: string): string => {
+  if (!code) {
+    return VERIFICATION_CODE_RQD;
+  } else if (!/^\d{6}$/.test(code)) {
+    return VERIFICATION_CODE_WARN;
   }
   return "";
 };

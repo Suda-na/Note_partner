@@ -1,11 +1,17 @@
 package com.notepartner.dto;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 
-public class LabelDto {
+import jakarta.validation.constraints.NotBlank;
+
+public class LabelDto implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 
 	private Long id;
 
+	@NotBlank(message = "标签名称不能为空")
 	private String labelName;
 
 	private boolean isImportant;

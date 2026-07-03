@@ -7,12 +7,18 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.notepartner.entities.User;
 
+import jakarta.validation.constraints.Size;
+
 public class NoteDto {
 
 	private Long id;
 
+	private Long commonNoteId;
+
+	@Size(max = 500, message = "标题长度不能超过500个字符")
 	private String title;
 
+	@Size(max = 100000, message = "内容长度不能超过100000个字符")
 	private String content;
 
 	private List<String> images;
@@ -26,6 +32,8 @@ public class NoteDto {
 	private String color;
 
 	private LocalDateTime reminder;
+
+	private Long folderId;
 
 	private LocalDateTime createdAt;
 
@@ -50,6 +58,14 @@ public class NoteDto {
 
 	public void setId(Long id) {
 		this.id = id;
+	}
+
+	public Long getCommonNoteId() {
+		return commonNoteId;
+	}
+
+	public void setCommonNoteId(Long commonNoteId) {
+		this.commonNoteId = commonNoteId;
 	}
 
 	public String getTitle() {
@@ -114,6 +130,14 @@ public class NoteDto {
 
 	public void setReminder(LocalDateTime reminder) {
 		this.reminder = reminder;
+	}
+
+	public Long getFolderId() {
+		return folderId;
+	}
+
+	public void setFolderId(Long folderId) {
+		this.folderId = folderId;
 	}
 
 	public LocalDateTime getCreatedAt() {

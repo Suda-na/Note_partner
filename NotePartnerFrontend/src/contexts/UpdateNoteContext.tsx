@@ -34,6 +34,7 @@ const defaultNoteContext: UpdateNoteContextType = {
   activeMenu: SidebarMenus.Notes,
   changeColorClick: () => {},
   onDeleteClick: () => {},
+  onPermanentDeleteClick: () => {},
   colorPaletteRef: {
     current: null,
   },
@@ -54,7 +55,7 @@ const defaultNoteContext: UpdateNoteContextType = {
   isOpenColorTooltip: false,
   isOpenMoreTooltip: false,
   checkForChange: () => false,
-  getEditedDate: () => {},
+  getEditedDate: () => "",
   handleNoteCardClose: () => {},
   handleAddLabel: () => {},
   imageInputRef: { current: null },
@@ -62,6 +63,12 @@ const defaultNoteContext: UpdateNoteContextType = {
   onImageChange: () => {},
   onImageRemove: () => {},
   imageUploading: false,
+  imageError: null,
+  fetchError: null,
+  isArchived: false,
+  onCopyNote: () => {},
+  copySuccess: false,
+  setCopySuccess: () => {},
 };
 
 const UpdateNoteContext =

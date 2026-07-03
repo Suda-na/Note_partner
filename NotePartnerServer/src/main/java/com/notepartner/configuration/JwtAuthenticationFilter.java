@@ -54,12 +54,25 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         this.userDetailsService = userDetailsService;
     }
 
+    public static final String ADMIN_LOGIN_URI = "/auth/admin/login";
+
+    public static final String REFRESH_TOKEN_URI = "/auth/refresh-token";
+
     @PostConstruct
     public void init() {
         skipMatcher = new OrRequestMatcher(
                 new AntPathRequestMatcher(uriPrefix + Utils.REGISTER_URI),
                 new AntPathRequestMatcher(uriPrefix + Utils.FORGOT_URI),
-                new AntPathRequestMatcher(uriPrefix + Utils.LOGIN_URI)
+                new AntPathRequestMatcher(uriPrefix + "/auth/verify-otp"),
+                new AntPathRequestMatcher(uriPrefix + "/auth/reset-password"),
+                new AntPathRequestMatcher(uriPrefix + "/auth/send-register-code"),
+                new AntPathRequestMatcher(uriPrefix + Utils.LOGIN_URI),
+                new AntPathRequestMatcher(uriPrefix + ADMIN_LOGIN_URI),
+                new AntPathRequestMatcher(uriPrefix + "/auth/admin/signup"),
+                new AntPathRequestMatcher(uriPrefix + REFRESH_TOKEN_URI),
+                new AntPathRequestMatcher(uriPrefix + "/health"),
+                new AntPathRequestMatcher(uriPrefix + "/health/**"),
+                new AntPathRequestMatcher("/ws/**")
         );
     }
 
@@ -80,29 +93,37 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String accessTokenString = null;
             String refreshTokenString = null;
             if (cookiesArray != null) {
+                // 修复 BUG: 循环中只收集 token 值，不在循环内抛异常，
+                // 避免找到 access_token 但 value 为空时提前中断导致后续 cookie（如 refresh_token）无法读取
                 for (Cookie cookie : cookiesArray) {
                     if (Utils.TokenType.ACCESS_TOKEN.getValue().equals(cookie.getName())) {
                         accessTokenString = cookie.getValue();
-                        if (accessTokenString == null) {
-                            throw new TokenMissingOrInvalidException("Access token not found in request cookies");
-                        } else if (!jwtService.isAccessToken(accessTokenString)) {
-                            throw new TokenMissingOrInvalidException("Access token is Invalid!");
-                        } else if (jwtService.isTokenExpired(accessTokenString)) {
-                            throw new TokenExpiredException("Access token has expired!");
-                        }
                     } else if (Utils.TokenType.REFRESH_TOKEN.getValue().equals(cookie.getName())) {
                         refreshTokenString = cookie.getValue();
-                        if (refreshTokenString == null) {
-                            throw new TokenMissingOrInvalidException("Refresh token not found in request cookies");
-                        } else if (!jwtService.isRefreshToken(refreshTokenString)) {
-                            throw new TokenMissingOrInvalidException("Refresh token is Invalid!");
-                        } else if (jwtService.isTokenExpired(refreshTokenString)) {
-                            throw new TokenExpiredException("Refresh token has expired!");
-                        }
                     }
+                }
+                // 将空字符串视为 null
+                if (accessTokenString != null && accessTokenString.isBlank()) {
+                    accessTokenString = null;
+                }
+                if (refreshTokenString != null && refreshTokenString.isBlank()) {
+                    refreshTokenString = null;
+                }
+                // cookies 存在但未找到 accessToken 和 refreshToken，说明认证 cookie 未被浏览器发送
+                // （常见原因：Secure cookie 在 HTTP 环境下不会被浏览器发送）
+                if (accessTokenString == null && refreshTokenString == null) {
+                    throw new TokenMissingOrInvalidException("Authentication cookies not found in request");
                 }
             } else {
                 throw new TokenMissingOrInvalidException("Cookies are missing from the request");
+            }
+            // 遍历结束后验证 token 有效性
+            if (accessTokenString != null) {
+                if (!jwtService.isAccessToken(accessTokenString)) {
+                    throw new TokenMissingOrInvalidException("Access token is Invalid!");
+                } else if (jwtService.isTokenExpired(accessTokenString)) {
+                    throw new TokenExpiredException("Access token has expired!");
+                }
             }
             if (accessTokenString != null) {
                 String userEmail = jwtService.extractUsername(accessTokenString);

@@ -1,52 +1,85 @@
+import ClearIcon from "@mui/icons-material/Clear";
 import ManageSearchOutlinedIcon from "@mui/icons-material/ManageSearchOutlined";
-import { IconButton } from "@mui/material";
 import React, { useState } from "react";
-import { useSearch } from "contexts/SearchContext";
+import { useSearchQuery } from "../../hooks/useSearchQuery";
+import { useDebouncedCallback } from "../../hooks/useDebouncedCallback";
+import './SearchBar.scss';
 
 const SearchBar = () => {
-  const { setSearchQuery } = useSearch();
+  const { updateSearchQuery, addToHistory, searchHistory } = useSearchQuery();
   const [inputValue, setInputValue] = useState("");
+  const [showHistory, setShowHistory] = useState(false);
+
+  const debouncedSearch = useDebouncedCallback(updateSearchQuery, 300);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     setInputValue(value);
-    setSearchQuery(value);
+    debouncedSearch(value);
   };
 
-  const handleSearchClick = () => {
-    setSearchQuery(inputValue);
+  const handleClearClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setInputValue("");
+    updateSearchQuery("");
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      handleSearchClick();
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      updateSearchQuery(inputValue);
+      if (inputValue.trim()) {
+        addToHistory(inputValue.trim());
+      }
+      setShowHistory(false);
     }
   };
 
+  const handleHistoryClick = (query: string) => {
+    setInputValue(query);
+    updateSearchQuery(query);
+    setShowHistory(false);
+  };
+
   return (
-    <div className="col-sm-8 d-flex justify-content-end px-1 py-1 ">
-      <div className="input-group">
-        <input
-          type="text"
-          className="form-control"
-          placeholder="搜索"
-          aria-label="搜索"
-          aria-describedby="addon-wrapping"
-          value={inputValue}
-          onChange={handleSearchChange}
-          onKeyPress={handleKeyPress}
-        />
-        <span
-          className="input-group-text bg-light bg-opacity-75"
-          id="basic-addon1"
-          onClick={handleSearchClick}
-          style={{ cursor: 'pointer' }}
+    <div
+      className="search-bar-wrapper"
+      onFocus={() => setShowHistory(true)}
+      onBlur={() => setTimeout(() => setShowHistory(false), 200)}
+    >
+      <ManageSearchOutlinedIcon className="search-bar-icon" />
+      <input
+        type="text"
+        className="search-bar-input"
+        placeholder="搜索标题或内容"
+        aria-label="搜索"
+        value={inputValue}
+        onChange={handleSearchChange}
+        onKeyDown={handleKeyDown}
+      />
+      {inputValue && (
+        <button
+          className="search-bar-clear"
+          onClick={handleClearClick}
+          aria-label="清除搜索"
+          type="button"
         >
-          <IconButton style={{ margin: "-6px" }}>
-            <ManageSearchOutlinedIcon style={{ fontSize: "25px" }} />
-          </IconButton>
-        </span>
-      </div>
+          <ClearIcon fontSize="small" />
+        </button>
+      )}
+      {showHistory && searchHistory.length > 0 && !inputValue && (
+        <div className="search-bar-history">
+          {searchHistory.map((item) => (
+            <button
+              key={item}
+              className="search-bar-history-item"
+              onMouseDown={() => handleHistoryClick(item)}
+              type="button"
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

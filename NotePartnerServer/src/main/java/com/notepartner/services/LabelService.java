@@ -2,6 +2,8 @@ package com.notepartner.services;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import com.notepartner.dto.LabelDto;
@@ -9,6 +11,7 @@ import com.notepartner.entities.Label;
 import com.notepartner.entities.User;
 import com.notepartner.exceptions.labels.LabelAlreadyExistException;
 import com.notepartner.exceptions.labels.LabelNotDeletedException;
+import com.notepartner.exceptions.labels.LabelNotFoundException;
 import com.notepartner.exceptions.labels.LabelNotPersistedException;
 import com.notepartner.exceptions.labels.LabelNotUpdatedException;
 import com.notepartner.exceptions.labels.LabelsNotFoundException;
@@ -16,7 +19,6 @@ import com.notepartner.repositories.LabelRepository;
 import com.notepartner.repositories.SpecificNoteRepository;
 import com.notepartner.utility.LabelUtils;
 
-import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -29,15 +31,20 @@ public class LabelService {
 	@Autowired
 	private SpecificNoteRepository specificNoteRepository;
 
-	@Transactional
+	// 注意：使用 Spring 的 @Transactional（org.springframework.transaction.annotation.Transactional）
+	// 而非 jakarta.transaction.Transactional（JTA），确保与 @Cacheable 正确配合。
+	@org.springframework.transaction.annotation.Transactional
+	@CacheEvict(value = "labels", key = "#currentUser.id")
 	public LabelDto createNewLabel(LabelDto labelDto, User currentUser) {
-		if (labelRepository.existsByLabelNameAndUser(labelDto.getLabelName(), currentUser)) {
-			log.error(LabelUtils.LABEL_ALREADY_EXIST_ERROR, labelDto.getLabelName());
+		// 清理XSS：对标签名称进行HTML转义
+		String safeName = escapeHtml(labelDto.getLabelName());
+		if (labelRepository.existsByLabelNameAndUser(safeName, currentUser)) {
+			log.error(LabelUtils.LABEL_ALREADY_EXIST_ERROR, safeName);
 			throw new LabelAlreadyExistException();
 		}
 		try {
 			Label label = Label.builder()
-					.labelName(labelDto.getLabelName())
+					.labelName(safeName)
 					.isImportant(labelDto.isImportant())
 					.user(currentUser)
 					.build();
@@ -50,7 +57,8 @@ public class LabelService {
 		}
 	}
 
-	@Transactional
+	@org.springframework.transaction.annotation.Transactional
+	@CacheEvict(value = "labels", key = "#currentUser.id")
 	public boolean deleteLabel(Long labelId, User currentUser) {
 		try {
 			specificNoteRepository.deleteLabelsFromLabelNote(labelId);
@@ -63,22 +71,36 @@ public class LabelService {
 		}
 	}
 
-	@Transactional
+	@org.springframework.transaction.annotation.Transactional
+	@CacheEvict(value = "labels", key = "#currentUser.id")
 	public LabelDto editLabel(LabelDto labelDto, User currentUser) {
+		// 清理XSS：对标签名称进行HTML转义
+		String safeName = escapeHtml(labelDto.getLabelName());
 		try {
-			Label label = labelRepository.findByIdAndUser(labelDto.getId(), currentUser);
-			label.setLabelName(labelDto.getLabelName());
+			Label label = labelRepository.findByIdAndUser(labelDto.getId(), currentUser)
+					.orElseThrow(() -> new LabelNotFoundException("Label not found with id: " + labelDto.getId()));
+			// 检查重名（排除自身）
+			if (!label.getLabelName().equals(safeName)
+					&& labelRepository.existsByLabelNameAndUser(safeName, currentUser)) {
+				log.error(LabelUtils.LABEL_ALREADY_EXIST_ERROR, safeName);
+				throw new LabelAlreadyExistException();
+			}
+			label.setLabelName(safeName);
 			label.setImportant(labelDto.isImportant());
 			Label savedLabel = labelRepository.save(label);
 			log.info(LabelUtils.LABEL_UPDATE_SUCCESS, savedLabel.getId());
 			return getLabelDtoFromLabel(savedLabel);
+		} catch (LabelAlreadyExistException ex) {
+			throw ex;
 		} catch (Exception ex) {
 			log.error(LabelUtils.LABEL_UPDATE_ERROR, labelDto.getId(), ex.getMessage());
 			throw new LabelNotUpdatedException(ex.getMessage());
 		}
 	}
 
-	@Transactional
+	// 步骤 3：标签列表缓存（按用户 ID 区分，TTL 10 分钟）
+	@Cacheable(value = "labels", key = "#currentUser.id", unless = "#result == null || #result.isEmpty()")
+	@org.springframework.transaction.annotation.Transactional(readOnly = true)
 	public List<LabelDto> getLabelsByUser(User currentUser) {
 		try {
 			List<Label> labelList = labelRepository.findAllByUserOrderByLabelName(currentUser);
@@ -99,10 +121,26 @@ public class LabelService {
 		labelDto.setLabelName(savedLabel.getLabelName());
 		labelDto.setImportant(savedLabel.isImportant());
 		labelDto.setCreatedAt(savedLabel.getCreatedAt());
-		if (!savedLabel.getCreatedAt().equals(savedLabel.getUpdatedAt())) {
+		if (savedLabel.getCreatedAt() != null && savedLabel.getUpdatedAt() != null
+				&& !savedLabel.getCreatedAt().equals(savedLabel.getUpdatedAt())) {
 			labelDto.setUpdatedAt(savedLabel.getUpdatedAt());
 		}
 		return labelDto;
+	}
+
+	/**
+	 * HTML转义，防止XSS攻击
+	 */
+	private String escapeHtml(String input) {
+		if (input == null) {
+			return null;
+		}
+		return input
+			.replace("&", "&amp;")
+			.replace("<", "&lt;")
+			.replace(">", "&gt;")
+			.replace("\"", "&quot;")
+			.replace("'", "&#x27;");
 	}
 
 }

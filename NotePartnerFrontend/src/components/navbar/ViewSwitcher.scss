@@ -1,0 +1,77 @@
+@import "../../scss/variables";
+
+.view-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: $sp-1;
+  background: $gray-100;
+  border-radius: $radius-full;
+  padding: 2px;
+  transition: background-color $dur-fast $ease;
+
+  // 暗黑模式支持
+  [data-theme="dark"] & {
+    background: $dark-bg-surface;
+  }
+}
+
+.view-switcher__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $sp-1 $sp-3;
+  border: none;
+  background: transparent;
+  border-radius: $radius-full;
+  cursor: pointer;
+  color: $text-secondary;
+  transition: all $dur-fast $ease;
+  outline: none;
+  min-width: 32px;
+  height: 32px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.04);
+    color: $text-primary;
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px $primary;
+  }
+
+  &--active {
+    background: $bg-surface;
+    color: $primary;
+    box-shadow: $shadow-sm;
+
+    &:hover {
+      background: $bg-surface;
+      color: $primary-dark;
+    }
+  }
+
+  // 暗黑模式支持
+  [data-theme="dark"] & {
+    color: $dark-text-secondary;
+
+    &:hover {
+      background: $dark-bg-hover;
+      color: $dark-text-primary;
+    }
+
+    &--active {
+      background: $dark-bg-page;
+      color: $primary-light;
+
+      &:hover {
+        background: $dark-bg-page;
+        color: $primary;
+      }
+    }
+  }
+
+  // 图标大小适配
+  .MuiSvgIcon-root {
+    font-size: 18px;
+  }
+}

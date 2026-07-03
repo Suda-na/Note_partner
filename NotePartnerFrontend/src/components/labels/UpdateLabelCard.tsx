@@ -5,9 +5,10 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import LabelImportantTwoToneIcon from "@mui/icons-material/LabelImportantTwoTone";
 import { IconButton, Tooltip } from "@mui/material";
+import ConfirmDialog from "components/common/ConfirmDialog";
 import useEditLabel from "hooks/useEditLabel";
 import { UpdateLabelCardPropsType } from "labeltypes";
-import React from "react";
+import React, { useState } from "react";
 import { getDateTime } from "utility/datetimeutils/dateTime";
 
 const UpdateLabelCard = ({ label, index }: UpdateLabelCardPropsType) => {
@@ -25,8 +26,10 @@ const UpdateLabelCard = ({ label, index }: UpdateLabelCardPropsType) => {
     checkForLabelChange,
   } = useEditLabel({ label, index });
 
-  const getLabelDateTime = (timestamp: string) => {
-    return getDateTime(timestamp);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
+  const getLabelDateTime = (timestamp: string | null) => {
+    return timestamp ? getDateTime(timestamp) : "";
   };
 
   return (
@@ -36,7 +39,6 @@ const UpdateLabelCard = ({ label, index }: UpdateLabelCardPropsType) => {
           <div className="input-group input-group-sm mt-2" ref={wrapperRef}>
             <span
               className="input-group-text bg-white bg-opacity-75"
-              id="basic-addon1"
             >
               <LabelImportantTwoToneIcon
                 style={{
@@ -64,7 +66,6 @@ const UpdateLabelCard = ({ label, index }: UpdateLabelCardPropsType) => {
               <>
                 <span
                   className="input-group-text bg-white bg-opacity-75"
-                  id="basic-addon1"
                 >
                   <Tooltip title={"完成"}>
                     <IconButton type="submit">
@@ -74,7 +75,6 @@ const UpdateLabelCard = ({ label, index }: UpdateLabelCardPropsType) => {
                 </span>
                 <span
                   className="input-group-text bg-white bg-opacity-75"
-                  id="basic-addon1"
                 >
                   <Tooltip
                     title={
@@ -98,7 +98,6 @@ const UpdateLabelCard = ({ label, index }: UpdateLabelCardPropsType) => {
 
                 <span
                   className="input-group-text bg-white bg-opacity-75"
-                  id="basic-addon1"
                 >
                   <Tooltip title={checkForLabelChange() ? "取消" : "关闭"}>
                     <IconButton onClick={handleCloseClick}>
@@ -113,7 +112,6 @@ const UpdateLabelCard = ({ label, index }: UpdateLabelCardPropsType) => {
 
             <span
               className="input-group-text bg-white bg-opacity-75"
-              id="basic-addon1"
             >
               <Tooltip
                 title={
@@ -134,10 +132,9 @@ const UpdateLabelCard = ({ label, index }: UpdateLabelCardPropsType) => {
 
             <span
               className="input-group-text bg-white bg-opacity-75"
-              id="basic-addon1"
             >
               <Tooltip title={"删除"}>
-                <IconButton onClick={handleDeleteClick}>
+                <IconButton onClick={() => setShowDeleteConfirm(true)}>
                   <DeleteOutlinedIcon style={{ fontSize: "15px" }} />
                 </IconButton>
               </Tooltip>
@@ -145,7 +142,6 @@ const UpdateLabelCard = ({ label, index }: UpdateLabelCardPropsType) => {
             {!isEditOn && (
               <span
                 className="input-group-text bg-white bg-opacity-75"
-                id="basic-addon1"
               >
                 <Tooltip title={"编辑"}>
                   <IconButton onClick={handleEditClick}>
@@ -157,6 +153,19 @@ const UpdateLabelCard = ({ label, index }: UpdateLabelCardPropsType) => {
           </div>
         </div>
       </form>
+
+      <ConfirmDialog
+        open={showDeleteConfirm}
+        title="删除标签"
+        message="删除标签将移除所有笔记中的该标签关联，是否继续？"
+        confirmLabel="删除"
+        confirmColor="error"
+        onConfirm={() => {
+          handleDeleteClick();
+          setShowDeleteConfirm(false);
+        }}
+        onCancel={() => setShowDeleteConfirm(false)}
+      />
     </div>
   );
 };

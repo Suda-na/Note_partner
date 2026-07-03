@@ -1,0 +1,303 @@
+@import '../scss/variables';
+@import '../scss/mixins';
+
+// FolderNotes页面样式优化
+
+// ─── 页面容器 ───
+.folder-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $sp-6 $sp-4;
+  min-height: 100vh;
+  
+  @include dark-mode {
+    background: $dark-bg-page;
+  }
+}
+
+// ─── 面包屑导航 ───
+.folder-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $sp-2;
+  padding: $sp-4 $sp-5;
+  background: $bg-surface;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  margin-bottom: $sp-6;
+  border: 1px solid $border-light;
+  
+  @include dark-mode {
+    background: $dark-bg-surface;
+    border-color: $dark-border;
+  }
+  
+  // 链接样式
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $sp-1;
+    color: $text-secondary;
+    text-decoration: none;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    padding: $sp-1 $sp-2;
+    border-radius: $radius-md;
+    transition: all $dur-fast $ease;
+    
+    &:hover {
+      color: $primary;
+      background: $primary-50;
+    }
+    
+    @include dark-mode {
+      color: $dark-text-secondary;
+      
+      &:hover {
+        color: $primary-light;
+        background: rgba($primary, 0.15);
+      }
+    }
+  }
+  
+  // 分隔符
+  &__separator {
+    color: $text-tertiary;
+    font-size: 16px;
+    flex-shrink: 0;
+    
+    @include dark-mode {
+      color: $dark-text-tertiary;
+    }
+  }
+  
+  // 当前页面
+  &__current {
+    color: $text-primary;
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    padding: $sp-1 $sp-2;
+    background: $primary-50;
+    border-radius: $radius-md;
+    border-left: 3px solid $primary;
+    
+    @include dark-mode {
+      color: $dark-text-primary;
+      background: rgba($primary, 0.15);
+      border-left-color: $primary-light;
+    }
+  }
+}
+
+// ─── 子目录网格 ───
+.folder-subfolder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: $sp-4;
+  margin-bottom: $sp-8;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: $sp-3;
+  }
+}
+
+// ─── 子目录卡片 ───
+.folder-subfolder-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $sp-6 $sp-4;
+  background: $bg-surface;
+  border-radius: $radius-lg;
+  border: 1px solid $border-light;
+  box-shadow: $shadow-sm;
+  text-decoration: none;
+  color: $text-primary;
+  transition: all $dur-normal $ease;
+  min-height: 120px;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $primary, $primary-light);
+    opacity: 0;
+    transition: opacity $dur-fast $ease;
+  }
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-card-hover;
+    border-color: $primary;
+    
+    &::before {
+      opacity: 1;
+    }
+    
+    .folder-subfolder-card__icon {
+      color: $primary;
+      transform: scale(1.1);
+    }
+    
+    .folder-subfolder-card__name {
+      color: $primary;
+    }
+  }
+  
+  &:active {
+    transform: translateY(-2px);
+  }
+  
+  @include dark-mode {
+    background: $dark-bg-surface;
+    border-color: $dark-border;
+    
+    &:hover {
+      border-color: $primary-light;
+      
+      .folder-subfolder-card__icon {
+        color: $primary-light;
+      }
+      
+      .folder-subfolder-card__name {
+        color: $primary-light;
+      }
+    }
+  }
+  
+  &__icon {
+    font-size: 32px;
+    color: #F6BF3B;
+    margin-bottom: $sp-3;
+    transition: all $dur-fast $ease;
+    
+    @include dark-mode {
+      color: #D4A935;
+    }
+  }
+  
+  &__name {
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    text-align: center;
+    line-height: 1.4;
+    transition: color $dur-fast $ease;
+    word-break: break-word;
+  }
+}
+
+// ─── 笔记部分标题 ───
+.pin-heading {
+  font-size: $fs-sm;
+  font-weight: $fw-semibold;
+  color: $text-secondary;
+  margin-bottom: $sp-4;
+  padding-bottom: $sp-2;
+  border-bottom: 1px solid $border-light;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  
+  @include dark-mode {
+    color: $dark-text-secondary;
+    border-bottom-color: $dark-border;
+  }
+}
+
+// ─── 侧边栏容器 ───
+.folder-page__sidebar {
+  flex-shrink: 0;
+  
+  @media (max-width: 768px) {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform $dur-normal $ease;
+    
+    &--open {
+      transform: translateX(0);
+    }
+  }
+}
+
+// ─── 移动端菜单按钮 ───
+.folder-page__mobile-menu {
+  display: none;
+  align-items: center;
+  gap: $sp-2;
+  padding: $sp-2 $sp-3;
+  background: transparent;
+  border: 1px solid $border-light;
+  border-radius: $radius-md;
+  color: $text-secondary;
+  font-size: $fs-sm;
+  margin-bottom: $sp-4;
+  cursor: pointer;
+  transition: all $dur-fast $ease;
+  
+  &:hover {
+    background: $bg-hover;
+    color: $text-primary;
+  }
+  
+  @include dark-mode {
+    border-color: $dark-border;
+    color: $dark-text-secondary;
+    
+    &:hover {
+      background: $dark-bg-hover;
+      color: $dark-text-primary;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    display: flex;
+  }
+}
+
+// ─── 响应式优化 ───
+@media (max-width: 480px) {
+  .folder-page {
+    padding: $sp-4 $sp-3;
+  }
+  
+  .folder-breadcrumb {
+    padding: $sp-3 $sp-4;
+    gap: $sp-1;
+    
+    &__link {
+      font-size: $fs-xs;
+    }
+    
+    &__current {
+      font-size: $fs-xs;
+    }
+  }
+  
+  .folder-subfolder-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+  
+  .folder-subfolder-card {
+    padding: $sp-4 $sp-3;
+    min-height: 100px;
+    
+    &__icon {
+      font-size: 24px;
+    }
+    
+    &__name {
+      font-size: $fs-xs;
+    }
+  }
+}

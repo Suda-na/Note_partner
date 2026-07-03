@@ -1,5 +1,7 @@
-import { CreateLabelType } from "labeltypes";
+import { useLazyGetAllLabelsQuery } from "api/labelsApi";
+import { CreateLabelType, UpdateLabelType } from "labeltypes";
 import { LabelCardPropsType } from "notetypes";
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "redux/store";
 import { NoteCardType } from "utility/miscsUtils";
@@ -9,15 +11,21 @@ import {
 } from "../redux/labels/labelSlice";
 
 const useAddLabelCard = ({ changeActiveCard }: LabelCardPropsType) => {
-  const labels = useSelector((state: RootState) => state.labels.labels);
-
   const dispatch = useDispatch<AppDispatch>();
+  const [fetchLabels, { data: fetchedLabels = [], isLoading }] =
+    useLazyGetAllLabelsQuery();
+
+  // 打开标签选择时自动加载标签列表
+  useEffect(() => {
+    fetchLabels();
+  }, [fetchLabels]);
+
+  // RTK Query 和 Redux 缓存数据
+  const cachedLabels = useSelector((state: RootState) => state.labels.labels);
+  const labels: UpdateLabelType[] =
+    fetchedLabels.length > 0 ? fetchedLabels : cachedLabels;
 
   const labelArray = useSelector((state: RootState) => state.labels.labelArray);
-
-  const newLabelArray = useSelector(
-    (state: RootState) => state.labels.newLabelArray
-  );
 
   const handleExcludeLabelClick = (label: CreateLabelType) => {
     dispatch(deleteLabelInNote(label.labelName));
@@ -35,7 +43,7 @@ const useAddLabelCard = ({ changeActiveCard }: LabelCardPropsType) => {
     handleCloseClick,
     labels,
     labelArray,
-    newLabelArray,
+    isLoading,
     handleIncludeLabelClick,
     handleExcludeLabelClick,
   };

@@ -1,0 +1,79 @@
+[
+  {
+    "resource": "notepartner-note-service",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 2000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 10,
+    "statIntervalMs": 2000,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-user-service",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 2000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 10,
+    "statIntervalMs": 2000,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-admin-service",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 2000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 5,
+    "statIntervalMs": 2000,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-label-service",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 2000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 10,
+    "statIntervalMs": 2000,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-ai-service",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-auth-service",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 2000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 10,
+    "statIntervalMs": 2000,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-file-service",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 5,
+    "statIntervalMs": 2000,
+    "resourceMode": 1
+  }
+]

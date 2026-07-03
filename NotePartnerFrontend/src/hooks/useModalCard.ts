@@ -3,8 +3,8 @@ import { useRef, useState } from "react";
 
 const useModalCard = (props: ModalNotePropsType) => {
   const colorPaletteRef = useRef<HTMLDivElement>(null);
-  const [isListNote, setIsListNote] = useState<Boolean>(false);
-  const [isOpenColorTooltip, setIsOpenColorTooltip] = useState<Boolean>(false);
+  const [isListNote, setIsListNote] = useState<boolean>(false);
+  const [isOpenColorTooltip, setIsOpenColorTooltip] = useState<boolean>(false);
 
   const handleNoteSubmit = () => {};
   const handleTitleChange = () => {};

@@ -1,0 +1,58 @@
+[
+  {
+    "resource": "notepartner-note-service",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 50,
+    "burst": 10,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-user-service",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 50,
+    "burst": 10,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-admin-service",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 30,
+    "burst": 5,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-label-service",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 50,
+    "burst": 10,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-ai-service",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 10,
+    "burst": 2,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-auth-service",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 50,
+    "burst": 10,
+    "resourceMode": 1
+  },
+  {
+    "resource": "notepartner-file-service",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 30,
+    "burst": 5,
+    "resourceMode": 1
+  }
+]

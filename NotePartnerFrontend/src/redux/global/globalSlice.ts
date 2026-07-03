@@ -39,7 +39,6 @@ const globalSlice = createSlice({
       state.isGridView = action.payload;
     },
   },
-  extraReducers: (builder) => {},
 });
 
 export const {

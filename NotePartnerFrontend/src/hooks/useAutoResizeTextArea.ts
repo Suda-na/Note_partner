@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from "react";
 
 const useAutoResizeTextArea = (
-  handleChange: (arg0: { target: any }) => void
+  handleChange: (arg0: { target: HTMLTextAreaElement }) => void
 ) => {
-  const textareaRef = useRef(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const adjustTextareaHeight = (textarea: HTMLTextAreaElement) => {
     textarea.style.height = "auto";
@@ -17,7 +17,7 @@ const useAutoResizeTextArea = (
     }
   }, []); // Empty dependency array to run once after initial render
 
-  const handleContentChange = (event: { target: any }) => {
+  const handleContentChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const textarea = event.target;
     adjustTextareaHeight(textarea);
     handleChange(event);

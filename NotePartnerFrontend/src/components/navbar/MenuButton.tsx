@@ -20,12 +20,7 @@ const MenuButton = () => {
   };
   return (
     <>
-      <div
-        data-bs-toggle="collapse"
-        data-bs-target="#collapseSideBar"
-        aria-expanded="false"
-        aria-controls="collapseSideBar"
-      >
+      <div>
         {isSideBarCollapsed ? (
           <IconButton onClick={onMenuIconClick}>
             <ArrowForwardIosOutlinedIcon />
@@ -38,7 +33,7 @@ const MenuButton = () => {
       </div>
       <Link to="/note" style={{ textDecoration: "none" }}>
         <div className="navbar-brand px-3 py-1">
-          <img height="35px" width="75px" src={Lightlogo} alt="Scribble Mate" />
+          <img height="35px" width="75px" src={Lightlogo} alt="Note Partner" />
         </div>
       </Link>
     </>

@@ -1,0 +1,40 @@
+[
+  {
+    "resource": "uploadImage",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 5,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "uploadAvatar",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "getAvatar",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 0.1,
+    "timeWindow": 30,
+    "minRequestAmount": 20,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "proxyFile",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 0.2,
+    "timeWindow": 30,
+    "minRequestAmount": 10,
+    "statIntervalMs": 2000
+  }
+]

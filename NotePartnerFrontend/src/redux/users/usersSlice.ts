@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { UpdateCollaboratorType } from "notetypes";
 import { UserDetailsType, UsersStoreInitialStateType } from "userstypes";
-import { checkCollaboratorExist, fetchAllUsers } from "../asyncThunks";
+import { checkCollaboratorExist } from "../asyncThunks";
 
 const initialLoadingStates = {
   collaboratorCreateLoading: false,
@@ -13,7 +13,7 @@ const initialDataStates = {
   collaboratorArray: [] as UpdateCollaboratorType[],
   newCollaboratorArray: [] as UpdateCollaboratorType[],
   currentCollaborator: {} as UpdateCollaboratorType,
-  allUsers: [],
+  allUsers: [] as UserDetailsType[],
 };
 
 const initialErrorStates = {
@@ -73,6 +73,16 @@ const usersSlice = createSlice({
       } as UpdateCollaboratorType;
       state.collaboratorCreateError = "";
     },
+    removeCollaborator(state, action: PayloadAction<string>) {
+      state.collaboratorArray = state.collaboratorArray.filter(
+        (c) => c.email !== action.payload
+      );
+    },
+    removeNewCollaborator(state, action: PayloadAction<string>) {
+      state.newCollaboratorArray = state.newCollaboratorArray.filter(
+        (c) => c.email !== action.payload
+      );
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -101,23 +111,6 @@ const usersSlice = createSlice({
         state.collaboratorCreateError =
           action.error.message ?? "Some problem occured";
         state.existingCollaborator = { id: 0, email: "", name: "" };
-      })
-
-      .addCase(fetchAllUsers.pending, (state) => {
-        state.usersFetchLoading = true;
-        state.allUsers = [] as UserDetailsType[];
-        state.usersFetchError = "";
-      })
-      .addCase(fetchAllUsers.fulfilled, (state, action) => {
-        state.usersFetchLoading = false;
-        state.allUsers = action.payload;
-        state.usersFetchError = "";
-      })
-      .addCase(fetchAllUsers.rejected, (state, action) => {
-        state.usersFetchLoading = false;
-        state.usersFetchError =
-          action.error.message ?? "Unable to fetch all users";
-        state.allUsers = [] as UserDetailsType[];
       });
   },
 });
@@ -130,5 +123,7 @@ export const {
   setCollaboratorError,
   resetCollaboratorArray,
   setCurrentCollabAfterExistenceCheck,
+  removeCollaborator,
+  removeNewCollaborator,
 } = usersSlice.actions;
 export default usersSlice.reducer;

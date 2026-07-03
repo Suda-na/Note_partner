@@ -1,23 +1,36 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
+import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
+import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
+import { IconButton, Tooltip } from "@mui/material";
+import { useTheme } from "contexts/hooks/useTheme";
 import MenuButton from "./MenuButton";
 import SearchBar from "./SearchBar";
 import ViewSettingsAvatar from "./ViewSettingsAvatar";
+import './NavBar.scss';
 
 const NavBar = () => {
   const location = useLocation();
-  const isNotesPage = location.pathname === "/note";
+  const { isDarkMode, toggleTheme } = useTheme();
+  const showSearchBar = ["/note", "/archive", "/trash", "/reminder", "/labellednotes", "/label"].some(
+    path => location.pathname.startsWith(path)
+  );
 
   return (
-    <nav className="navbar fixed-top border-bottom bg-white z-1">
-      <div className="container-fluid row d-flex">
-        <div className="col-sm-8 d-flex justify-content-start">
-          {" "}
+    <nav className="navbar-custom">
+      <div className="navbar-inner">
+        <div className="navbar-left">
           <MenuButton />
-          {isNotesPage && <SearchBar />}
+          {showSearchBar && <SearchBar />}
         </div>
-
-        <ViewSettingsAvatar />
+        <div className="navbar-right">
+          <Tooltip title={isDarkMode ? "切换亮色模式" : "切换暗黑模式"} arrow>
+            <IconButton onClick={toggleTheme} size="small" className="theme-toggle-btn">
+              {isDarkMode ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
+            </IconButton>
+          </Tooltip>
+          <ViewSettingsAvatar />
+        </div>
       </div>
     </nav>
   );

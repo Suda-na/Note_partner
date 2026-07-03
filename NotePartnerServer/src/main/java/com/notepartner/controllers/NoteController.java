@@ -2,9 +2,10 @@ package com.notepartner.controllers;
 
 import java.util.List;
 import java.util.Map;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,195 +19,172 @@ import com.notepartner.dto.ColorUpdateDto;
 import com.notepartner.dto.LabelDto;
 import com.notepartner.dto.NoteDto;
 import com.notepartner.entities.User;
-import com.notepartner.responses.SuccessResponse;
+import com.notepartner.common.result.R;
 import com.notepartner.services.NoteService;
-import com.notepartner.services.UserService;
 import com.notepartner.utility.ResponseSuccessUtils;
-import jakarta.servlet.http.HttpServletRequest;
+
+import jakarta.validation.Valid;
 
 @RequestMapping("${app.api.prefix}/note")
 @RestController
-@CrossOrigin(origins = "${allowed.origin}", allowedHeaders = "*", allowCredentials = "true")
 public class NoteController {
 
-	@Autowired
-	private NoteService noteService;
+	private final NoteService noteService;
 
-	@Autowired
-	private UserService userService;
+	public NoteController(NoteService noteService) {
+		this.noteService = noteService;
+	}
+
+	// 步骤 4：所有端点统一使用 @AuthenticationPrincipal 替代 getUserFromHttpRequest
 
 	@PostMapping("/create")
-	public ResponseEntity<SuccessResponse> createNote(@RequestBody NoteDto notedto, HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<NoteDto>> createNote(@Valid @RequestBody NoteDto notedto,
+			@AuthenticationPrincipal User user) {
 		NoteDto note = noteService.createNewNote(notedto, user);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_PERSIST_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.NOTE_PERSIST_SUCCESS));
 	}
 
 	@PostMapping("/add/label")
-	public ResponseEntity<SuccessResponse> addLabelToNote(@RequestParam("labelId") Long labelId,
-			@RequestParam("noteId") Long noteId, HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<NoteDto>> addLabelToNote(@RequestParam("labelId") Long labelId,
+			@RequestParam("noteId") Long noteId, @AuthenticationPrincipal User user) {
 		NoteDto note = noteService.addLabelToNote(user, noteId, labelId);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_UPDATE_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.NOTE_UPDATE_SUCCESS));
 	}
 
 	@DeleteMapping("/delete/label")
-	public ResponseEntity<SuccessResponse> removeLabelFromNote(@RequestParam("noteId") Long noteId,
-			@RequestParam("labelId") Long labelId, HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<NoteDto>> removeLabelFromNote(@RequestParam("noteId") Long noteId,
+			@RequestParam("labelId") Long labelId, @AuthenticationPrincipal User user) {
 		NoteDto note = noteService.deleteLabelFromNote(user, noteId, labelId);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.COLLABORATOR_DELETE_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.LABEL_DELETE_SUCCESS));
 	}
 
 	@PostMapping("/add/new/label")
-	public ResponseEntity<SuccessResponse> addNewLabelAndAddToNote(@RequestBody LabelDto labelDto,
-			@RequestParam("id") Long noteId, HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<NoteDto>> addNewLabelAndAddToNote(@Valid @RequestBody LabelDto labelDto,
+			@RequestParam("id") Long noteId, @AuthenticationPrincipal User user) {
 		NoteDto note = noteService.addNewLabelToNote(user, noteId, labelDto);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_UPDATE_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.NOTE_UPDATE_SUCCESS));
 	}
 
 	@GetMapping("/all")
-	public ResponseEntity<SuccessResponse> getAllNotes(HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
-		List<NoteDto> notesList = noteService.getAllNotesForUser(user);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_FETCHING_SUCCESS, notesList));
+	public ResponseEntity<R<Page<NoteDto>>> getAllNotes(@AuthenticationPrincipal User user,
+			@RequestParam(defaultValue = "0") int page,
+			@RequestParam(defaultValue = "20") int size) {
+		// 步骤 6：列表接口引入分页，避免全量加载
+		Page<NoteDto> notesPage = noteService.getAllNotesForUser(user, page, size);
+		return ResponseEntity.ok().body(R.ok(notesPage, ResponseSuccessUtils.NOTE_FETCHING_SUCCESS));
 	}
 
 	@GetMapping("/label")
-	public ResponseEntity<SuccessResponse> getNotesByLabel(@RequestParam("labelId") Long labelId,
-			HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
-		List<NoteDto> notesList = noteService.getNotesByUserAndLabelId(user, labelId);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_FETCHING_SUCCESS, notesList));
+	public ResponseEntity<R<Page<NoteDto>>> getNotesByLabel(@RequestParam("labelId") Long labelId,
+			@AuthenticationPrincipal User user,
+			@RequestParam(defaultValue = "0") int page,
+			@RequestParam(defaultValue = "20") int size) {
+		// 步骤 6：按标签查询引入分页
+		Page<NoteDto> notesPage = noteService.getNotesByUserAndLabelId(user, labelId, page, size);
+		return ResponseEntity.ok().body(R.ok(notesPage, ResponseSuccessUtils.NOTE_FETCHING_SUCCESS));
 	}
 
 	@GetMapping("/label/all")
-	public ResponseEntity<SuccessResponse> getAllNotesByLabelIds(HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<Map<Long, List<Long>>>> getAllNotesByLabelIds(@AuthenticationPrincipal User user) {
 		Map<Long, List<Long>> notesMap = noteService.getAllNotesByUserAndLabelIds(user);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_FETCHING_SUCCESS, notesMap));
+		return ResponseEntity.ok().body(R.ok(notesMap, ResponseSuccessUtils.NOTE_FETCHING_SUCCESS));
 	}
 
 	@GetMapping("/labelled")
-	public ResponseEntity<SuccessResponse> getAllNotesWithLabels(HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<List<NoteDto>>> getAllNotesWithLabels(@AuthenticationPrincipal User user) {
 		List<NoteDto> notesList = noteService.getAllNotesWithLabelsByUser(user);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_FETCHING_SUCCESS, notesList));
+		return ResponseEntity.ok().body(R.ok(notesList, ResponseSuccessUtils.NOTE_FETCHING_SUCCESS));
 	}
 
 	@GetMapping("/get")
-	public ResponseEntity<SuccessResponse> getNote(HttpServletRequest httpRequest,
+	public ResponseEntity<R<NoteDto>> getNote(@AuthenticationPrincipal User user,
 			@RequestParam("noteId") Long noteId) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
 		NoteDto note = noteService.getNoteById(user, noteId);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_FETCHING_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.NOTE_FETCHING_SUCCESS));
 	}
 
 	@GetMapping("/get/trash")
-	public ResponseEntity<SuccessResponse> getAllTrashedNotes(HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
-		List<NoteDto> notesList = noteService.getAllNotesByIsTrashed(user);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_FETCHING_SUCCESS, notesList));
+	public ResponseEntity<R<Page<NoteDto>>> getAllTrashedNotes(@AuthenticationPrincipal User user,
+			@RequestParam(defaultValue = "0") int page,
+			@RequestParam(defaultValue = "20") int size) {
+		// 步骤 6：回收站列表引入分页
+		Page<NoteDto> notesPage = noteService.getAllTrashedNotes(user, page, size);
+		return ResponseEntity.ok().body(R.ok(notesPage, ResponseSuccessUtils.NOTE_FETCHING_SUCCESS));
 	}
 
 	@GetMapping("/get/archive")
-	public ResponseEntity<SuccessResponse> getAllArchivedNotes(HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
-		List<NoteDto> notesList = noteService.getAllNotesByIsArchived(user);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_FETCHING_SUCCESS, notesList));
+	public ResponseEntity<R<Page<NoteDto>>> getAllArchivedNotes(@AuthenticationPrincipal User user,
+			@RequestParam(defaultValue = "0") int page,
+			@RequestParam(defaultValue = "20") int size) {
+		// 步骤 6：归档列表引入分页
+		Page<NoteDto> notesPage = noteService.getAllArchivedNotes(user, page, size);
+		return ResponseEntity.ok().body(R.ok(notesPage, ResponseSuccessUtils.NOTE_FETCHING_SUCCESS));
 	}
 
 	@GetMapping("/get/reminder")
-	public ResponseEntity<SuccessResponse> getAllReminderNotes(HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
-		List<NoteDto> notesList = noteService.getAllNotesByReminder(user);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_FETCHING_SUCCESS, notesList));
+	public ResponseEntity<R<Page<NoteDto>>> getAllReminderNotes(@AuthenticationPrincipal User user,
+			@RequestParam(defaultValue = "0") int page,
+			@RequestParam(defaultValue = "20") int size) {
+		// 步骤 6：提醒列表引入分页
+		Page<NoteDto> notesPage = noteService.getAllNotesByReminder(user, page, size);
+		return ResponseEntity.ok().body(R.ok(notesPage, ResponseSuccessUtils.NOTE_FETCHING_SUCCESS));
 	}
 
 	@PutMapping("/update")
-	public ResponseEntity<SuccessResponse> updateNote(@RequestBody NoteDto notedto, HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<NoteDto>> updateNote(@Valid @RequestBody NoteDto notedto,
+			@AuthenticationPrincipal User user) {
 		NoteDto note = noteService.updateExistingNote(notedto, user);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_UPDATE_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.NOTE_UPDATE_SUCCESS));
 	}
 
 	@PutMapping("/update/pin")
-	public ResponseEntity<SuccessResponse> pinNote(@RequestParam("noteId") Long noteId,
-			HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<NoteDto>> pinNote(@RequestParam("noteId") Long noteId,
+			@AuthenticationPrincipal User user) {
 		NoteDto note = noteService.pinNote(user, noteId);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_UPDATE_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.NOTE_UPDATE_SUCCESS));
 	}
 
 	@PutMapping("/update/color")
-	public ResponseEntity<SuccessResponse> updateColor(@RequestBody ColorUpdateDto colorDto,
-			HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<NoteDto>> updateColor(@RequestBody ColorUpdateDto colorDto,
+			@AuthenticationPrincipal User user) {
 		NoteDto note = noteService.updateColorOfNote(user, colorDto);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_UPDATE_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.NOTE_UPDATE_SUCCESS));
 	}
 
 	@PutMapping("/update/archive")
-	public ResponseEntity<SuccessResponse> archiveNote(@RequestParam("noteId") Long noteId,
-			HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<NoteDto>> archiveNote(@RequestParam("noteId") Long noteId,
+			@AuthenticationPrincipal User user) {
 		NoteDto note = noteService.archiveNote(user, noteId);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_UPDATE_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.NOTE_UPDATE_SUCCESS));
 	}
 
 	@PutMapping("/update/trash")
-	public ResponseEntity<SuccessResponse> trashNote(@RequestParam("noteId") Long noteId,
-			HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<NoteDto>> trashNote(@RequestParam("noteId") Long noteId,
+			@AuthenticationPrincipal User user) {
 		NoteDto note = noteService.trashNote(user, noteId);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_UPDATE_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.NOTE_UPDATE_SUCCESS));
 	}
 
 	@PostMapping("/add/collaborator")
-	public ResponseEntity<SuccessResponse> addCollaboratorToNote(
+	public ResponseEntity<R<NoteDto>> addCollaboratorToNote(
 			@RequestParam("collaboratorEmail") String collaboratorEmail, @RequestParam("noteId") Long noteId,
-			HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+			@AuthenticationPrincipal User user) {
 		NoteDto note = noteService.addCollaboratorToNote(user, noteId, collaboratorEmail);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_UPDATE_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.NOTE_UPDATE_SUCCESS));
 	}
 
 	@DeleteMapping("/delete/collaborator")
-	public ResponseEntity<SuccessResponse> removeCollaboratorFromNote(@RequestParam("noteId") Long noteId,
-			@RequestParam("collaboratorEmail") String collaboratorEmail, HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<NoteDto>> removeCollaboratorFromNote(@RequestParam("noteId") Long noteId,
+			@RequestParam("collaboratorEmail") String collaboratorEmail, @AuthenticationPrincipal User user) {
 		NoteDto note = noteService.deleteCollaboratorFromNote(user, noteId, collaboratorEmail);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.COLLABORATOR_DELETE_SUCCESS, note));
+		return ResponseEntity.ok().body(R.ok(note, ResponseSuccessUtils.COLLABORATOR_DELETE_SUCCESS));
 	}
 
 	@DeleteMapping("/delete")
-	public ResponseEntity<SuccessResponse> deleteNoteByUser(@RequestParam("noteId") Long noteId,
-			HttpServletRequest httpRequest) {
-
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<Boolean>> deleteNoteByUser(@RequestParam("noteId") Long noteId,
+			@AuthenticationPrincipal User user) {
 		boolean isDeleted = noteService.deleteNoteByUserAndId(user, noteId);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.NOTE_DELETE_SUCCESS, isDeleted));
+		return ResponseEntity.ok().body(R.ok(isDeleted, ResponseSuccessUtils.NOTE_DELETE_SUCCESS));
 	}
 
 }

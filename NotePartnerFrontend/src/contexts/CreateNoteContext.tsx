@@ -14,6 +14,7 @@ const defaultNoteContext: NoteContextType = {
   reminderAnchorEl: null,
   handleReminderClose: () => {},
   handleReminderSelect: () => {},
+  resetNoteData: () => {},
   isListNote: false,
   onAddListItem: () => {},
   onRemoveListItem: () => {},
@@ -24,6 +25,7 @@ const defaultNoteContext: NoteContextType = {
   onImageChange: () => {},
   onImageRemove: () => {},
   imageUploading: false,
+  imageError: null,
 };
 
 const CreateNoteContext = createContext<NoteContextType>(defaultNoteContext);

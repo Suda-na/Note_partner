@@ -9,16 +9,15 @@ const DisplayNotes = ({ notes }: NotesPropsType) => {
   const isGridView = useSelector((state: RootState) => state.menus.isGridView);
 
   return (
-    <div className={isGridView ? "d-flex flex-wrap" : "d-flex flex-column align-items-center"}>
-      {notes?.map((noteCard) => {
+    <div className={isGridView ? "note-grid" : "note-list"}>
+      {notes?.map((noteCard, i) => {
         return (
           <div
-            className={isGridView ? "p-2 g-col-2" : "p-2 w-100"}
-            style={isGridView ? {} : { maxWidth: "600px" }}
             key={noteCard.id}
+            style={{ animationDelay: `${Math.min(i * 50, 1000)}ms` }}
           >
             <UpdateNoteProvider noteCardValues={noteCard}>
-              <NoteCard key={noteCard.id} />
+              <NoteCard />
             </UpdateNoteProvider>
           </div>
         );

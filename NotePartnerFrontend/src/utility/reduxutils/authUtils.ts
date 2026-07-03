@@ -11,6 +11,7 @@ export const initialUserDetails: UserDetailsType = {
   fullName: "",
   email: "",
   status: "ACTIVE",
+  role: 3,
   createdAt: "",
   updatedAt: "",
   profilePicture: null,

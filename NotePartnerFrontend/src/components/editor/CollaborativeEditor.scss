@@ -1,0 +1,63 @@
+.collaborative-editor {
+  width: 100%;
+
+  .ProseMirror {
+    outline: none;
+    background-color: transparent;
+    min-height: 38px;
+    max-height: 50vh;
+    overflow-y: auto;
+    resize: none;
+    cursor: text;
+
+    p {
+      margin-bottom: 0;
+      min-height: 1.2em;
+    }
+
+    p.is-editor-empty:first-child::before {
+      content: attr(data-placeholder);
+      float: left;
+      color: #adb5bd;
+      pointer-events: none;
+      height: 0;
+    }
+  }
+
+  &--readonly {
+    .ProseMirror {
+      cursor: default;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+  }
+
+  // 协作光标样式微调
+  .collaboration-cursor {
+    &__caret {
+      position: relative;
+      margin-left: -1px;
+      margin-right: -1px;
+      border-left: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+      word-break: normal;
+      pointer-events: none;
+    }
+
+    &__label {
+      position: absolute;
+      top: -1.4em;
+      left: -1px;
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.2;
+      white-space: nowrap;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #fff;
+      background-color: currentColor;
+      user-select: none;
+      pointer-events: none;
+    }
+  }
+}

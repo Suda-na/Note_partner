@@ -1,26 +1,18 @@
 import { useUpdateNote } from "contexts/hooks/useUpdateNote";
-import { UpdateNoteType } from "notetypes";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "redux/store";
+import { useEffect, useRef } from "react";
+import { useSelector } from "react-redux";
+import { RootState } from "redux/store";
+import useAutoResizeTextArea from "./useAutoResizeTextArea";
 import useCardTypeActive from "./useCardTypeActive";
 import useColor from "./useColor";
 
-import { useUpdateNoteMutation } from "api/notesApi";
-
 const useModalNoteCard = () => {
   const updateNoteContext = useUpdateNote();
-  const [updateNote, result] = useUpdateNoteMutation();
-  const [noteData, setNoteData] = useState<UpdateNoteType>(
-    updateNoteContext?.noteData
-  );
-  const dispatch = useDispatch<AppDispatch>();
-  const [isListNote, setIsListNote] = useState<Boolean>(
-    updateNoteContext?.isListNote
-  );
-  const [isUpdateCardActive, setIsUpdateCardActive] = useState<Boolean>(
-    updateNoteContext?.isUpdateCardActive
-  );
+  // 直接使用 context 的数据，移除本地镜像 state 与同步 useEffect，
+  // 避免一次 noteData 变化引发两层渲染（context → 本地 state → 子组件）
+  const noteData = updateNoteContext?.noteData;
+  const isListNote = updateNoteContext?.isListNote;
+  const isUpdateCardActive = updateNoteContext?.isUpdateCardActive;
   const colorPaletteRef = useRef<HTMLDivElement>(null);
   const noteRef = useRef<HTMLDivElement>(null);
   const iconsRef = useRef<HTMLDivElement>(null);
@@ -28,9 +20,7 @@ const useModalNoteCard = () => {
   const loggedInUserData = useSelector(
     (state: RootState) => state.auth.authUserData
   );
-  const [isOpenMoreTooltip, setIsOpenMoreTooltip] = useState(
-    updateNoteContext?.isOpenMoreTooltip
-  );
+  const isOpenMoreTooltip = updateNoteContext?.isOpenMoreTooltip;
   const activeMenu = useSelector((state: RootState) => state.menus.activeMenu);
   const { activeCard, changeActiveCard } = useCardTypeActive();
 
@@ -40,16 +30,21 @@ const useModalNoteCard = () => {
     handleColorTooltipOpen,
   } = useColor();
 
-  const onModalPinClick = useCallback(() => {
-    setNoteData((prevValues) => ({
-      ...prevValues,
-      pinned: !prevValues.pinned,
-    }));
-  }, []);
+  const onModalPinClick = updateNoteContext?.onModalPinClick;
 
+  // 自动调整 textarea 高度，与新建笔记保持一致
+  const { textareaRef, handleContentChange } = useAutoResizeTextArea(
+    updateNoteContext.handleChange
+  );
+
+  // 当编辑卡片打开且笔记内容加载后，重新调整 textarea 高度
   useEffect(() => {
-    setNoteData(updateNoteContext?.noteData);
-  }, [updateNoteContext.noteData]);
+    if (isUpdateCardActive && textareaRef.current && noteData?.content) {
+      const textarea = textareaRef.current;
+      textarea.style.height = "auto";
+      textarea.style.height = textarea.scrollHeight + "px";
+    }
+  }, [isUpdateCardActive, noteData?.content, textareaRef]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -86,6 +81,8 @@ const useModalNoteCard = () => {
     handleColorTooltipOpen,
     isOpenColorTooltip,
     isOpenMoreTooltip,
+    textareaRef,
+    handleContentChange,
   };
 };
 

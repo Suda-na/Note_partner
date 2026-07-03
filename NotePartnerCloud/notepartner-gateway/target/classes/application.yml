@@ -1,0 +1,134 @@
+# 网关路由配置（保留在本地，便于开发调试）
+spring:
+  # Redis配置（用于响应式缓存）
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 6
+      timeout: 60000ms
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      routes:
+        # 认证服务 (8088)
+        - id: notepartner-auth-service
+          uri: lb://notepartner-auth-service
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=0
+
+        # 认证服务 v1 前缀兼容 — 将 /api/v1/auth/** 重写为 /api/auth/**
+        - id: notepartner-auth-service-v1
+          uri: lb://notepartner-auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+          filters:
+            - RewritePath=/api/v1/auth/(?<segment>.*), /api/auth/${segment}
+
+        # 健康检查 — 转发到 actuator
+        - id: notepartner-health
+          uri: lb://notepartner-auth-service
+          predicates:
+            - Path=/api/v1/health
+          filters:
+            - RewritePath=/api/v1/health, /actuator/health
+
+        # 用户服务 (8081)
+        - id: notepartner-user-service
+          uri: lb://notepartner-user-service
+          predicates:
+            - Path=/api/v1/users/**
+          filters:
+            - StripPrefix=0
+
+        # 笔记服务 (8082)
+        - id: notepartner-note-service
+          uri: lb://notepartner-note-service
+          predicates:
+            - Path=/api/v1/note/**,/api/v1/templates/**
+          filters:
+            - StripPrefix=0
+
+        # 标签服务 (8084)
+        - id: notepartner-label-service
+          uri: lb://notepartner-label-service
+          predicates:
+            - Path=/api/v1/label/**,/api/v1/labels/**
+          filters:
+            - StripPrefix=0
+
+        # 管理服务 (8085)
+        - id: notepartner-admin-service
+          uri: lb://notepartner-admin-service
+          predicates:
+            - Path=/api/v1/admin/**
+          filters:
+            - StripPrefix=0
+
+        # AI服务 (8086)
+        - id: notepartner-ai-service
+          uri: lb://notepartner-ai-service
+          predicates:
+            - Path=/api/v1/ai/**
+          filters:
+            - StripPrefix=0
+
+        # 文件服务 (8087)
+        - id: notepartner-file-service
+          uri: lb://notepartner-file-service
+          predicates:
+            - Path=/api/v1/files/**,/api/v1/images/**
+          filters:
+            - StripPrefix=0
+
+        # Yjs 实时协作 WebSocket 路由 - 直连 collaboration-service（8082）
+        # 本地开发绕过 Nacos 服务发现，避免注册中心未就绪导致连接失败
+        - id: notepartner-collaboration-service-ws
+          uri: ws://localhost:8082
+          predicates:
+            - Path=/ws/collab/**
+          filters:
+            - StripPrefix=0
+
+      # 全局默认过滤器：去重下游微服务返回的 CORS 头，防止与网关 globalcors 叠加
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials Access-Control-Allow-Methods Access-Control-Allow-Headers Access-Control-Max-Age, RETAIN_FIRST
+
+      # 全局CORS配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+# Actuator配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      enabled: true
+
+# JWT配置（必须与auth-service一致）
+security:
+  jwt:
+    secret-key: notepartner-jwt-secret-key-for-gateway-2024-must-be-at-least-32-bytes
+
+# 日志配置
+logging:
+  level:
+    com.notepartner.gateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG

@@ -9,6 +9,6 @@ export type MenuItemType = {
 export type MenuItemPropsType = {
   key: string;
   itemProps: MenuItemType;
-  onMenuItemClick: (event: MouseEventHandler<HTMLLIElement>) => void;
-  active: string;
+  onMenuItemClick: () => void;
+  active: boolean;
 };

@@ -1,3 +1,7 @@
+// Import design system
+@import 'variables';
+@import 'mixins';
+
 .input-box-border:focus {
   outline: none; /* Removes the blue outline */
   box-shadow: none; /* Removes the shadow that might be applied */

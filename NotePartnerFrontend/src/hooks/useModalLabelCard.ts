@@ -1,7 +1,9 @@
 import { labelsApi } from "api/labelsApi";
+import { notesApi } from "api/notesApi";
+import { addNewLabelToNote } from "api/requests/NoteRequests";
 import { useUpdateNote } from "contexts/hooks/useUpdateNote";
 import { UpdateLabelType } from "labeltypes";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "redux/store";
 import { NoteCardType } from "utility/miscsUtils";
@@ -22,6 +24,8 @@ const useModalLabelCard = () => {
 
   const labelArray = useSelector((state: RootState) => state.labels.labelArray);
 
+  const [newLabelName, setNewLabelName] = useState("");
+
   const handleBackClick = () => {
     updateNoteContext.changeActiveCard(NoteCardType.NOTE);
   };
@@ -39,6 +43,8 @@ const useModalLabelCard = () => {
     ).then(() => {
       dispatch(deleteLabelInNote(label.labelName));
       dispatch(updateUserNote());
+      dispatch(notesApi.util.invalidateTags([{ type: "Notes", id: "LIST" }]));
+      dispatch(labelsApi.util.invalidateTags(["Labels"]));
     });
   };
 
@@ -51,6 +57,39 @@ const useModalLabelCard = () => {
     ).then(() => {
       dispatch(insertNewLabelInNote(label));
       dispatch(updateUserNote());
+      dispatch(notesApi.util.invalidateTags([{ type: "Notes", id: "LIST" }]));
+      dispatch(labelsApi.util.invalidateTags(["Labels"]));
+    });
+  };
+
+  const handleNewLabelChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setNewLabelName(event.target.value);
+  };
+
+  const handleCreateNewLabel = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmedName = newLabelName.trim();
+    if (trimmedName === "") return;
+    const noteId = updateNoteContext.noteData.id;
+    if (noteId == null || typeof noteId !== "number") {
+      console.warn("无法创建标签：笔记ID无效", noteId);
+      return;
+    }
+    addNewLabelToNote(noteId, {
+      labelName: trimmedName,
+      important: false,
+    }).then((response) => {
+      const noteDto = response.data.object;
+      const newLabel = noteDto.labelSet?.[noteDto.labelSet.length - 1];
+      if (newLabel) {
+        dispatch(insertNewLabelInNote(newLabel));
+      }
+      dispatch(updateUserNote());
+      dispatch(notesApi.util.invalidateTags([{ type: "Notes", id: "LIST" }]));
+      dispatch(labelsApi.util.invalidateTags(["Labels"]));
+      setNewLabelName("");
+    }).catch(() => {
+      // 创建失败时保留输入
     });
   };
 
@@ -65,6 +104,9 @@ const useModalLabelCard = () => {
     labelsState,
     handleExcludeLabelClick,
     handleIncludeLabelClick,
+    newLabelName,
+    handleNewLabelChange,
+    handleCreateNewLabel,
   };
 };
 

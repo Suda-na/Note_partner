@@ -3,14 +3,16 @@ import { AuthStoreType, LoginCredentialsType } from "authtypes";
 import withAuth from "components/auth/withAuth";
 import React, { useCallback, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { AppDispatch } from "redux/store";
 import { UserDetailsType } from "userstypes";
 import {
   validateEmail,
   validatePassword,
 } from "utility/validationutils/authValidationUtils";
+import { extractErrorMessage } from "utility/reduxutils/errorUtils";
 import { setAuthUserData } from "../redux/auth/authSlice";
+import "./Auth.scss";
 
 const Login = () => {
   const [formValues, setFormValues] = useState<LoginCredentialsType>({
@@ -22,15 +24,12 @@ const Login = () => {
     {} as Partial<LoginCredentialsType>
   );
 
-  const [loginUser, { isLoading, error, isSuccess }] = useLoginUserMutation();
+  const [loginUser, { isLoading }] = useLoginUserMutation();
 
   const navigate = useNavigate();
 
   const dispatch = useDispatch<AppDispatch>();
 
-  const navigateToSignup = () => {
-    navigate("/signup");
-  };
   const navigateToHomepage = useCallback(() => {
     navigate("/note");
   }, [navigate]);
@@ -47,7 +46,9 @@ const Login = () => {
     ) as Partial<LoginCredentialsType>;
   };
 
-  const handleChange = (event: { target: { name: any; value: any } }) => {
+  const [loginError, setLoginError] = useState<string | null>(null);
+
+  const handleChange = (event: { target: { name: string; value: string } }) => {
     const { name, value } = event.target;
     setFormValues((prevValues) => ({
       ...prevValues,
@@ -57,6 +58,7 @@ const Login = () => {
       ...prevErrors,
       [name]: null,
     }));
+    setLoginError(null);
   };
 
   const handleLoginSubmit = (event: { preventDefault: () => void }) => {
@@ -81,9 +83,11 @@ const Login = () => {
           navigateToHomepage();
         })
         .catch((err) => {
+          const errorMsg = extractErrorMessage(err) || "登录失败，请检查邮箱和密码";
+          setLoginError(errorMsg);
           const authState: AuthStoreType = {
             authLoading: false,
-            authError: err,
+            authError: errorMsg,
             authUserData: {} as UserDetailsType,
             loginSuccess: false,
             logoutSuccess: false,
@@ -94,59 +98,75 @@ const Login = () => {
   };
 
   return (
-    <form onSubmit={handleLoginSubmit}>
-      <div className="d-flex row justify-content-center">
-        <div className="col-sm-9 form-floating mb-3">
-          <input
-            type="text"
-            className="form-control custom-input"
-            id="email"
-            name="email"
-            placeholder="name@example.com"
-            value={formValues.email}
-            onChange={handleChange}
-          />
-          <label htmlFor="email" className="custom-label">
-            邮箱
-          </label>
-
-          <div className="warning-text text-danger">{errors.email}</div>
+    <div className="auth-page">
+      <div className="auth-card">
+        <div className="auth-card__logo">
+          <div className="auth-card__logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="5" width="20" height="22" rx="4" stroke="currentColor" strokeWidth="2.5" />
+              <line x1="10" y1="12" x2="22" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <line x1="10" y1="17" x2="19" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <line x1="10" y1="22" x2="16" y2="22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="24" cy="24" r="4" fill="currentColor" />
+            </svg>
+          </div>
+          <h1>NotePartner</h1>
+          <p>协作式笔记管理系统</p>
         </div>
-        <div className="col-sm-9 form-floating mb-3">
-          <input
-            type="password"
-            className="form-control custom-input"
-            id="password"
-            name="password"
-            placeholder="Abc@12345"
-            value={formValues.password}
-            onChange={handleChange}
-          />
-          <label htmlFor="password" className="custom-label">
-            密码
-          </label>
-
-          <div className="warning-text text-danger">{errors.password}</div>
-        </div>
-
-        <div className="d-flex justify-content-center mb-3">
-          <button type="submit" className="btn btn-warning">
-            登 录
+        <form className="auth-card__form" onSubmit={handleLoginSubmit}>
+          <div className="auth-card__field">
+            <label className="auth-card__label">邮箱</label>
+            <input
+              className="auth-card__input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="name@example.com"
+              value={formValues.email}
+              onChange={handleChange}
+            />
+            <span className="auth-card__error">{errors.email}</span>
+          </div>
+          <div className="auth-card__field">
+            <label className="auth-card__label">密码</label>
+            <input
+              className="auth-card__input"
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Abc@12345"
+              value={formValues.password}
+              onChange={handleChange}
+            />
+            <span className="auth-card__error">{errors.password}</span>
+          </div>
+          <div className="auth-card__helper-row">
+            <Link
+              to="/forgot-password"
+              className="auth-card__forgot-link"
+            >
+              忘记密码？
+            </Link>
+          </div>
+          {loginError && (
+            <div className="auth-card__error" style={{ textAlign: "center", marginBottom: "8px" }}>
+              {loginError}
+            </div>
+          )}
+          <button
+            type="submit"
+            className="auth-card__submit"
+            disabled={isLoading}
+          >
+            {isLoading ? "登录中..." : "登 录"}
           </button>
-        </div>
-        <span className="d-flex justify-content-center fs-6 fw-light">
-          还没有账号？
-        </span>
-        <div
-          className="d-flex justify-content-center"
-          onClick={navigateToSignup}
-        >
-          <button type="button" className="btn btn-link">
-            注 册
-          </button>
-        </div>
+          <div className="auth-card__footer">
+            还没有账号？
+            <Link to="/signup">立即注册</Link>
+          </div>
+        </form>
       </div>
-    </form>
+    </div>
   );
 };
 

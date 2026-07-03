@@ -1,0 +1,64 @@
+@import 'variables';
+
+@mixin respond-to($bp) {
+  $map: (sm:576px, md:768px, lg:992px, xl:1200px);
+  @media (min-width: map-get($map, $bp)) { @content; }
+}
+
+@mixin card {
+  background: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  transition: box-shadow $dur-normal $ease, transform $dur-normal $ease;
+  &:hover { box-shadow: $shadow-card-hover; transform: translateY(-2px); }
+}
+
+@mixin input {
+  font-family: $font-sans; font-size: $fs-sm;
+  color: $text-primary; background: $bg-surface;
+  border: 1px solid $border-default; border-radius: $radius-md;
+  padding: $sp-3 $sp-4;
+  transition: border-color $dur-fast, box-shadow $dur-fast;
+  &::placeholder { color: $text-tertiary; }
+  &:focus { outline:none; border-color:$primary; box-shadow:0 0 0 3px $primary-50; }
+  @include dark-mode {
+    &::placeholder { color: $dark-text-placeholder; }
+  }
+}
+
+@mixin line-clamp($n) {
+  display:-webkit-box; -webkit-line-clamp:$n; -webkit-box-orient:vertical; overflow:hidden;
+}
+
+@mixin scrollbar($w:6px) {
+  &::-webkit-scrollbar { width:$w; height:$w; }
+  &::-webkit-scrollbar-track { background:transparent; }
+  &::-webkit-scrollbar-thumb { background:$gray-300; border-radius:$radius-full;
+    &:hover { background:$gray-400; } }
+  @include dark-mode {
+    &::-webkit-scrollbar-thumb { background:$gray-600;
+      &:hover { background:$gray-500; } }
+  }
+}
+
+@mixin glass($blur:12px) {
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur($blur); -webkit-backdrop-filter:blur($blur);
+}
+
+@keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+@keyframes slideUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+@keyframes scaleIn { from{opacity:0;transform:scale(0.96)} to{opacity:1;transform:scale(1)} }
+@keyframes shimmer {
+  0% { background-position:-200% 0; }
+  100% { background-position:200% 0; }
+}
+
+@mixin dark-mode {
+  @if & {
+    [data-theme="dark"] & { @content; }
+  } @else {
+    [data-theme="dark"] { @content; }
+  }
+}

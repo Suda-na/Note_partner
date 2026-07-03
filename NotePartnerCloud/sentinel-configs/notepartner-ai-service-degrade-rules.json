@@ -1,0 +1,82 @@
+[
+  {
+    "resource": "ai-summary",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "ai-polish",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "ai-expand",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "ai-condense",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "ai-continue",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "ai-translate",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "ai-recommend-tags",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "ai-moderate",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 5000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000
+  }
+]

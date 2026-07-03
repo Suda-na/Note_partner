@@ -2,8 +2,8 @@ import { Id } from "@types/global";
 
 export type CreateLabelType = {
   labelName: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: string | null;
+  updatedAt: string | null;
   important: boolean;
 };
 
@@ -14,11 +14,11 @@ export type LabelSetType = {
 export type UpdateLabelType = CreateLabelType & Id;
 
 export type LabelInitialStateType = {
-  loading: Boolean;
+  loading: boolean;
   error: string;
-  createdLabelLoading: Boolean;
+  createdLabelLoading: boolean;
   createdLabelError: string;
-  updateLabelLoading: Boolean;
+  updateLabelLoading: boolean;
   updateLabelError: string;
 };
 
@@ -29,7 +29,7 @@ export type LabelStoreInitialStateType = LabelInitialStateType & {
   newLabelArray: CreateLabelType[];
   createdLabelObject: UpdateLabelType;
   updateLabelObject: UpdateLabelType;
-  isDeleted: Boolean;
+  isDeleted: boolean;
 };
 
 export type UpdateLabelCardPropsType = {
@@ -39,5 +39,6 @@ export type UpdateLabelCardPropsType = {
 
 export type DisplayLabelTypes = {
   label: UpdateLabelType;
-  onLabelRemoveClick: (id: number) => void;
+  onLabelRemoveClick?: (id: number) => void;
+  readOnly?: boolean;
 };

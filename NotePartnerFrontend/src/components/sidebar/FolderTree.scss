@@ -1,0 +1,251 @@
+@import '../../scss/variables';
+@import '../../scss/mixins';
+
+.folder-tree {
+  margin-bottom: $sp-1;
+}
+
+// ─── 展开/收起子树动画 ───
+@keyframes folderSlideIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ─── 头部按钮 ───
+.folder-tree__header {
+  position: relative;
+  .folder-tree__arrow {
+    display: flex;
+    align-items: center;
+    opacity: 0.6;
+    transition: opacity $dur-fast $ease;
+    margin-left: auto;
+  }
+  &:hover .folder-tree__arrow {
+    opacity: 1;
+  }
+}
+
+.folder-tree__header-actions {
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity $dur-fast $ease;
+  margin-left: auto;
+  .folder-tree__header:hover & { opacity: 1; }
+}
+
+// ─── 树列表容器 ───
+.folder-tree__menu {
+  padding: $sp-1 0;
+}
+
+// ─── 树节点项 ───
+.folder-tree__item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  margin: 1px $sp-1;
+  border-radius: $radius-md;
+  font-size: 13px;
+  color: $text-secondary;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: calc(100% - #{$sp-2});
+  text-align: left;
+  transition: all $dur-fast $ease;
+
+  @include dark-mode { color: $dark-text-secondary; }
+
+  &:hover {
+    background: $bg-hover;
+    color: $text-primary;
+    .folder-tree__item-actions { opacity: 1; }
+    @include dark-mode {
+      background: $dark-bg-hover;
+      color: $dark-text-primary;
+    }
+  }
+
+  &--active {
+    background: $primary-50;
+    color: $primary;
+    font-weight: $fw-medium;
+    .folder-tree__item-icon { color: $primary; }
+    @include dark-mode {
+      background: rgba($primary, 0.15);
+      .folder-tree__item-icon { color: $primary-light; }
+    }
+  }
+
+  &--dragging {
+    opacity: 0.5;
+    box-shadow: $shadow-md;
+    background: $bg-surface;
+    border-radius: $radius-md;
+    @include dark-mode { background: $dark-bg-surface; }
+  }
+
+  &--placeholder {
+    background: rgba($primary, 0.06);
+    border: 2px dashed rgba($primary, 0.3);
+    border-radius: $radius-md;
+    min-height: 36px;
+  }
+}
+
+// 缩进
+.folder-tree__item-indent {
+  flex-shrink: 0;
+  width: 16px;
+}
+
+// 展开/收起箭头
+.folder-tree__item-toggle {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: $radius-sm;
+  color: $text-tertiary;
+  transition: transform $dur-fast $ease, background $dur-fast $ease, color $dur-fast $ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: $text-secondary;
+  }
+
+  @include dark-mode {
+    color: $dark-text-tertiary;
+    &:hover { background: rgba(255, 255, 255, 0.08); color: $dark-text-secondary; }
+  }
+}
+
+// 文件夹图标
+.folder-tree__item-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #F6BF3B;
+  transition: color $dur-fast $ease;
+
+  @include dark-mode { color: #D4A935; }
+}
+
+// 文件夹名称
+.folder-tree__item-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+// 内联编辑输入框
+.folder-tree__item-input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid $primary;
+  border-radius: $radius-sm;
+  padding: 3px 8px;
+  font-size: 13px;
+  outline: none;
+  background: $bg-surface;
+  color: $text-primary;
+  box-shadow: 0 0 0 3px rgba($primary, 0.12);
+  transition: box-shadow $dur-fast $ease;
+
+  @include dark-mode {
+    background: $dark-bg-surface;
+    color: $dark-text-primary;
+    box-shadow: 0 0 0 3px rgba($primary, 0.25);
+  }
+
+  &::placeholder { color: $text-disabled; }
+}
+
+// 悬浮操作按钮组
+.folder-tree__item-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity $dur-fast $ease;
+
+  .MuiIconButton-root {
+    padding: 4px;
+    color: $text-tertiary;
+    &:hover { color: $text-secondary; background: rgba(0, 0, 0, 0.06); }
+    @include dark-mode {
+      color: $dark-text-tertiary;
+      &:hover { color: $dark-text-secondary; background: rgba(255, 255, 255, 0.08); }
+    }
+  }
+}
+
+// 空状态
+.folder-tree__empty {
+  padding: 16px $sp-4;
+  font-size: 12px;
+  color: $text-disabled;
+  text-align: center;
+  @include dark-mode { color: $dark-text-disabled; }
+}
+
+// 加载状态
+.folder-tree__loading {
+  padding: 16px $sp-4;
+  font-size: 12px;
+  color: $text-tertiary;
+  text-align: center;
+  @include dark-mode { color: $dark-text-tertiary; }
+}
+
+// Popover 内容容器
+.folder-tree__popover-content {
+  padding: $sp-2;
+  min-width: 240px;
+  max-height: 400px;
+  overflow-y: auto;
+  @include scrollbar;
+}
+
+// ─── 移动菜单 ───
+.folder-tree__move-menu {
+  padding: $sp-1 0;
+}
+
+.folder-tree__move-item {
+  display: flex;
+  align-items: center;
+  gap: $sp-2;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  color: $text-secondary;
+  text-align: left;
+  border-radius: $radius-sm;
+  margin: 0 $sp-1;
+  width: calc(100% - #{$sp-2});
+  transition: all $dur-fast $ease;
+
+  &:hover {
+    background: $bg-hover;
+    color: $text-primary;
+  }
+
+  @include dark-mode {
+    color: $dark-text-secondary;
+    &:hover { background: $dark-bg-hover; color: $dark-text-primary; }
+  }
+}

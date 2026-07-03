@@ -1,0 +1,50 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: notepartner-ai-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/notepartner?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: ${DB_PASSWORD:884147}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+
+# Feign 调用 admin-service 无需认证（内部服务调用）
+# Gateway 已验证用户身份，ai-service 通过 Header 获取用户信息
+
+# Sentinel 整合 Feign
+feign:
+  sentinel:
+    enabled: true
+  client:
+    config:
+      default:
+        connect-timeout: 3000
+        read-timeout: 5000
+        logger-level: BASIC

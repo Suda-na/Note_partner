@@ -1,18 +1,18 @@
 import { ConfirmPasswordType, RegistrationDetailsType } from "authtypes";
-import React, { useState } from "react";
-import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useRegisterUserMutation, useSendRegisterCodeMutation } from "api/authApi";
+import React, { useState, useEffect, useCallback } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import {
   validateConfirmPassword,
   validateEmail,
   validateFullName,
   validatePassword,
+  validateVerificationCode,
 } from "utility/validationutils/authValidationUtils";
 
-import { AppDispatch } from "redux/store";
 import withAuth from "../components/auth/withAuth";
-import { registerUser } from "../redux/asyncThunks";
-import { PWD_WARN } from "../utility/miscsUtils";
+import { extractErrorMessage } from "../utility/reduxutils/errorUtils";
+import "./Auth.scss";
 
 const Register = () => {
   const [formValues, setFormValues] = useState<
@@ -22,36 +22,81 @@ const Register = () => {
     email: "",
     password: "",
     confirmPassword: "",
+    verificationCode: "",
   } as RegistrationDetailsType & ConfirmPasswordType);
   const [errors, setErrors] = useState<
     Partial<RegistrationDetailsType & ConfirmPasswordType>
   >({} as Partial<RegistrationDetailsType & ConfirmPasswordType>);
+  const [isPwdFocused, setIsPwdFocused] = useState(false);
+
+  const [registerUser, { isLoading: isRegistering }] = useRegisterUserMutation();
+  const [submitError, setSubmitError] = useState("");
+
+  // 验证码相关状态
+  const [codeSent, setCodeSent] = useState(false);
+  const [countdown, setCountdown] = useState(0);
+  const [sendCodeLoading, setSendCodeLoading] = useState(false);
+  const [sendCodeError, setSendCodeError] = useState("");
+  const [sendRegisterCode] = useSendRegisterCodeMutation();
 
   const navigate = useNavigate();
 
-  const dispatch = useDispatch<AppDispatch>();
+  // 倒计时逻辑
+  useEffect(() => {
+    if (countdown > 0) {
+      const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [countdown]);
 
-  const navigateToLogin = () => {
-    navigate("/login");
-  };
+  const handleSendCode = useCallback(async () => {
+    // 先验证邮箱格式
+    const emailError = validateEmail(formValues.email);
+    if (emailError) {
+      setErrors((prev) => ({ ...prev, email: emailError }));
+      return;
+    }
+    setSendCodeLoading(true);
+    setSendCodeError("");
+    try {
+      await sendRegisterCode(formValues.email).unwrap();
+      setCodeSent(true);
+      setCountdown(60);
+    } catch (err: unknown) {
+      setSendCodeError(extractErrorMessage(err) || "验证码发送失败，请稍后重试");
+    } finally {
+      setSendCodeLoading(false);
+    }
+  }, [formValues.email, sendRegisterCode]);
 
   const validateForm = () => {
-    const { fullName, email, password, confirmPassword } = formValues;
+    const { fullName, email, password, confirmPassword, verificationCode } = formValues;
 
-    const newErrors = {
-      fullName: validateFullName(fullName),
-      email: validateEmail(email),
-      password: validatePassword(password),
-      confirmPassword: validateConfirmPassword(password, confirmPassword),
-    };
+    const newErrors: Record<string, string> = {};
 
-    // Filter out empty error messages
-    return Object.fromEntries(
-      Object.entries(newErrors).filter(([_, value]) => value)
-    ) as Partial<RegistrationDetailsType & ConfirmPasswordType>;
+    const fullNameError = validateFullName(fullName);
+    if (fullNameError) newErrors.fullName = fullNameError;
+
+    const emailError = validateEmail(email);
+    if (emailError) newErrors.email = emailError;
+
+    const passwordError = validatePassword(password);
+    if (passwordError) newErrors.password = passwordError;
+
+    const confirmPasswordError = validateConfirmPassword(password, confirmPassword);
+    if (confirmPasswordError) newErrors.confirmPassword = confirmPasswordError;
+
+    if (!verificationCode) {
+      newErrors.verificationCode = "请输入验证码";
+    } else {
+      const codeError = validateVerificationCode(verificationCode);
+      if (codeError) newErrors.verificationCode = codeError;
+    }
+
+    return newErrors;
   };
 
-  const handleChange = (event: { target: { name: any; value: any } }) => {
+  const handleChange = (event: { target: { name: string; value: string } }) => {
     const { name, value } = event.target;
     setFormValues((prevValues) => ({
       ...prevValues,
@@ -61,6 +106,7 @@ const Register = () => {
       ...prevErrors,
       [name]: null,
     }));
+    setSubmitError("");
   };
 
   const handleSignupSubmit = (event: { preventDefault: () => void }) => {
@@ -69,112 +115,153 @@ const Register = () => {
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
     } else {
-      const { fullName, email, password } = formValues;
-      const registrationDetails = { fullName, email, password };
-      dispatch(registerUser(registrationDetails))
+      const { fullName, email, password, confirmPassword, verificationCode } = formValues;
+      const registrationDetails = { fullName, email, password, confirmPassword, verificationCode };
+      registerUser(registrationDetails)
         .unwrap()
         .then(() => {
-          console.log("Registration Successful!");
           navigate("/login");
         })
         .catch((error) => {
-          console.error("Registration failed: ", error);
+          setSubmitError(extractErrorMessage(error));
         });
     }
   };
 
   return (
-    <form onSubmit={handleSignupSubmit}>
-      <div className="d-flex row justify-content-center">
-        <div className="col-sm-9 form-floating mb-3">
-          <input
-            type="text"
-            className="form-control custom-input"
-            id="fullName"
-            name="fullName"
-            placeholder="Abc Xyz"
-            value={formValues.fullName}
-            onChange={handleChange}
-          />
-
-          <label htmlFor="fullName" className="custom-label">
-            姓名
-          </label>
-          <div className="warning-text text-danger">{errors.fullName}</div>
-        </div>
-
-        <div className="col-sm-9 form-floating mb-3">
-          <input
-            type="text"
-            className="form-control custom-input"
-            id="email"
-            name="email"
-            placeholder="name@example.com"
-            value={formValues.email}
-            onChange={handleChange}
-          />
-          <label htmlFor="email" className="custom-label">
-            邮箱
-          </label>
-          <div className="warning-text text-danger">{errors.email}</div>
-        </div>
-        <div className="col-sm-9 form-floating mb-3">
-          <input
-            type="password"
-            className="form-control custom-input"
-            id="password"
-            name="password"
-            placeholder="Abc@12345"
-            value={formValues.password}
-            onChange={handleChange}
-          />
-          <label htmlFor="password" className="custom-label">
-            密码
-          </label>
-          {errors.password ? (
-            <div className="warning-text text-danger">{errors.password}</div>
-          ) : (
-            <span className="warning-text">({PWD_WARN})</span>
-          )}
-        </div>
-
-        <div className="col-sm-9 form-floating mb-3">
-          <input
-            type="password"
-            className="form-control custom-input"
-            id="confirmPassword"
-            name="confirmPassword"
-            placeholder="Abc@12345"
-            value={formValues.confirmPassword}
-            onChange={handleChange}
-          />
-          <label htmlFor="confirmPassword" className="custom-label">
-            确认密码
-          </label>
-
-          <div className="warning-text text-danger">
-            {errors.confirmPassword}
+    <div className="auth-page">
+      <div className="auth-card auth-card--register">
+        <div className="auth-card__logo">
+          <div className="auth-card__logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="5" width="20" height="22" rx="4" stroke="currentColor" strokeWidth="2.5" />
+              <line x1="10" y1="12" x2="22" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <line x1="10" y1="17" x2="19" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <line x1="10" y1="22" x2="16" y2="22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="24" cy="24" r="4" fill="currentColor" />
+            </svg>
           </div>
+          <h1>NotePartner</h1>
+          <p>协作式笔记管理系统</p>
         </div>
-
-        <div className="d-flex justify-content-center mb-3">
-          <button type="submit" className="btn btn-warning">
-            注 册
+        <form className="auth-card__form" onSubmit={handleSignupSubmit}>
+          {submitError && (
+            <div className="auth-card__submit-error">{submitError}</div>
+          )}
+          <div className="auth-card__field">
+            <label className="auth-card__label">姓名</label>
+            <input
+              className="auth-card__input"
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Abc Xyz"
+              value={formValues.fullName}
+              onChange={handleChange}
+            />
+            <span className="auth-card__error">{errors.fullName}</span>
+          </div>
+          <div className="auth-card__field">
+            <label className="auth-card__label">邮箱</label>
+            <input
+              className="auth-card__input"
+              type="text"
+              id="email"
+              name="email"
+              placeholder="name@example.com"
+              value={formValues.email}
+              onChange={handleChange}
+            />
+            <span className="auth-card__error">{errors.email}</span>
+          </div>
+          <div className="auth-card__field auth-card__field--verification">
+            <label className="auth-card__label">邮箱验证码</label>
+            <div className="auth-card__verification-row">
+              <input
+                className="auth-card__input auth-card__input--code"
+                type="text"
+                id="verificationCode"
+                name="verificationCode"
+                placeholder="6位验证码"
+                maxLength={6}
+                value={formValues.verificationCode}
+                onChange={handleChange}
+              />
+              <button
+                type="button"
+                className="auth-card__send-code-btn"
+                onClick={handleSendCode}
+                disabled={countdown > 0 || sendCodeLoading || !formValues.email}
+              >
+                {countdown > 0
+                  ? `${countdown}s`
+                  : sendCodeLoading
+                  ? "发送中..."
+                  : codeSent
+                  ? "重新发送"
+                  : "获取验证码"}
+              </button>
+            </div>
+            {sendCodeError && (
+              <span className="auth-card__error">{sendCodeError}</span>
+            )}
+            {codeSent && !sendCodeError && (
+              <span className="auth-card__success-msg">
+                验证码已发送至 {formValues.email}
+              </span>
+            )}
+            <span className="auth-card__error">{errors.verificationCode}</span>
+          </div>
+          <div className="auth-card__field">
+            <label className="auth-card__label">密码</label>
+            <input
+              className="auth-card__input"
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Abc@12345"
+              value={formValues.password}
+              onChange={handleChange}
+              onFocus={() => setIsPwdFocused(true)}
+              onBlur={() => setIsPwdFocused(false)}
+            />
+            {errors.password ? (
+              <span className="auth-card__error">{errors.password}</span>
+            ) : isPwdFocused ? (
+              <span className="auth-card__hint">
+                8-16 位，需包含数字、大小写字母及特殊字符
+              </span>
+            ) : null}
+          </div>
+          <div className="auth-card__field">
+            <label className="auth-card__label">确认密码</label>
+            <input
+              className="auth-card__input"
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Abc@12345"
+              value={formValues.confirmPassword}
+              onChange={handleChange}
+            />
+            <span className="auth-card__error">
+              {errors.confirmPassword}
+            </span>
+          </div>
+          <button
+            type="submit"
+            className="auth-card__submit"
+            disabled={isRegistering}
+          >
+            {isRegistering ? "注册中..." : "注 册"}
           </button>
-        </div>
-        <span className="d-flex justify-content-center fs-6 fw-light">
-          已有账号？
-        </span>
-        <div
-          className="d-flex justify-content-center"
-          onClick={navigateToLogin}
-        >
-          <button type="button" className="btn btn-link">
-            登 录
-          </button>
-        </div>
+          <div className="auth-card__footer">
+            已有账号？
+            <Link to="/login">立即登录</Link>
+          </div>
+        </form>
       </div>
-    </form>
+    </div>
   );
 };
 

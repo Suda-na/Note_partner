@@ -17,4 +17,6 @@ public class CollaboratorDto {
 
 	private String email;
 
+	private String profilePicture;
+
 }

@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: notepartner-gateway
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  cloud:
+    nacos:
+      # 注册中心
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+        namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+        group: NOTEPARTNER_GROUP
+
+      # 配置中心
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+        namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+        group: NOTEPARTNER_GROUP
+        file-extension: yml
+
+        # 共享配置
+        shared-configs:
+          - data-id: common-dev.yml
+            group: NOTEPARTNER_GROUP
+            refresh: true
+
+        # 动态刷新
+        refresh-enabled: true
+
+    # Sentinel Gateway 流量控制
+    sentinel:
+      transport:
+        dashboard: ${SENTINEL_DASHBOARD:localhost:8090}
+        port: 8719
+      eager: true
+      datasource:
+        flow:
+          nacos:
+            server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+            namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+            data-id: gateway-flow-rules.json
+            group-id: NOTEPARTNER_GROUP
+            rule-type: flow
+        degrade:
+          nacos:
+            server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+            namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+            data-id: gateway-degrade-rules.json
+            group-id: NOTEPARTNER_GROUP
+            rule-type: degrade

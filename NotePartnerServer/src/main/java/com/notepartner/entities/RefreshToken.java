@@ -22,13 +22,13 @@ import lombok.experimental.SuperBuilder;
 public class RefreshToken extends CommonFields{
 	
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true, length = 500)
     private String token;
 
     @Column(nullable = false)
     private Instant expiryDate;
 
     @OneToOne
-    @JoinColumn(name = "user_id", referencedColumnName = "id")
+    @JoinColumn(name = "user_id", referencedColumnName = "id", unique = true)
     private User user;
 }

@@ -17,6 +17,8 @@ public class UserResponseDto {
 
 	private Utils.Status status;
 
+	private Integer role;
+
 	private LocalDateTime createdAt;
 
 	private LocalDateTime updatedAt;

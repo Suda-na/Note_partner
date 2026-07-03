@@ -8,24 +8,23 @@ import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-import com.notepartner.repositories.UserRepository;
+import com.notepartner.configuration.CachedUserDetailsService;
 
 @Configuration
 public class ApplicationConfiguration {
 
-	private final UserRepository userRepository;
+	private final CachedUserDetailsService cachedUserDetailsService;
 
-	public ApplicationConfiguration(UserRepository userRepository) {
-		this.userRepository = userRepository;
+	public ApplicationConfiguration(CachedUserDetailsService cachedUserDetailsService) {
+		this.cachedUserDetailsService = cachedUserDetailsService;
 	}
 
 	@Bean
 	UserDetailsService userDetailsService() {
-		return username -> userRepository.findByEmail(username)
-				.orElseThrow(() -> new UsernameNotFoundException("User not found"));
+		// 使用带缓存的 UserDetailsService，避免每次认证都查询数据库
+		return cachedUserDetailsService;
 	}
 
 	@Bean

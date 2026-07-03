@@ -1,10 +1,11 @@
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { ColorCircleProps } from "notetypes";
 import React, { useState } from "react";
+import "./ColorCircle.scss";
 
 const ColorCircle = (props: ColorCircleProps) => {
   const { colorSelectClass, colorItem, onChangeColor } = props;
-  const [isOverColor, setIsOverColor] = useState<Boolean>(false);
+  const [isOverColor, setIsOverColor] = useState<boolean>(false);
 
   const onColorClick = (color: string, event: React.MouseEvent) => {
     onChangeColor(color);
@@ -17,40 +18,28 @@ const ColorCircle = (props: ColorCircleProps) => {
     setIsOverColor(false);
   };
 
+  const isSelected = colorSelectClass === "button-click";
+
   return (
-    <div key={colorItem} className="">
-      <button
-        className={`button ${colorSelectClass} mx-1`}
-        onMouseEnter={handleColorHover}
-        onMouseLeave={handleColorExit}
-        style={{
-          backgroundColor: `${colorItem}`,
-          border:
-            !isOverColor && colorSelectClass !== "button-click"
-              ? `1px solid #D3D3D3`
-              : isOverColor && colorSelectClass !== "button-click"
-              ? `1px solid black`
-              : "",
-          position: "relative",
-          zIndex: 2,
-        }}
-        onClick={(event) => onColorClick(colorItem, event)}
-        type="button"
-      >
-        {colorSelectClass === "button-click" && (
-          <CheckCircleIcon
-            style={{
-              position: "absolute",
-              top: "-35%", // Adjust based on your preferred position
-              right: "-35%", // Adjust based on your preferred position
-              fontSize: "14px", // Adjust size if necessary
-              color: "magenta", // Adjust icon color based on your preference
-              zIndex: 1,
-            }}
-          />
-        )}
-      </button>
-    </div>
+    <button
+      className={`color-circle ${isSelected ? "color-circle--selected" : ""}`}
+      onMouseEnter={handleColorHover}
+      onMouseLeave={handleColorExit}
+      style={{
+        backgroundColor: colorItem,
+        borderColor:
+          isSelected ? colorItem
+          : isOverColor ? "#333"
+          : "#d0d0d0",
+      }}
+      onClick={(event) => onColorClick(colorItem, event)}
+      type="button"
+      aria-label={`选择颜色 ${colorItem}`}
+    >
+      {isSelected && (
+        <CheckCircleIcon className="color-circle__check" />
+      )}
+    </button>
   );
 };
 

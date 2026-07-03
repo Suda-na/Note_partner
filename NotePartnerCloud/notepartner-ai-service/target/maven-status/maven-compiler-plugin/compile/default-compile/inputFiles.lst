@@ -1,0 +1,15 @@
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\config\SecurityConfig.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\entity\AiUsageLog.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\AiServiceApplication.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\dto\KeywordRuleDTO.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\dto\AiResponse.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\feign\AdminConfigFeignClientFallbackFactory.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\feign\AdminKeywordRuleFeignClient.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\repository\AiUsageLogRepository.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\service\AIService.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\config\RestClientConfig.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\feign\AdminConfigFeignClient.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\controller\AIController.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\feign\AdminKeywordRuleFeignClientFallbackFactory.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\controller\AdminAiDataController.java
+D:\codeblock\Note_partner\NotePartnerCloud\notepartner-ai-service\src\main\java\com\notepartner\ai\dto\AiRequest.java

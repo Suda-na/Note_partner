@@ -1,120 +1,139 @@
-.form-control {
-  outline: none !important; /* Remove the blue outline */
-  box-shadow: none !important; /* Remove the box shadow */
+@import 'variables';
+@import 'mixins';
+@import 'utilities';
+@import 'bootstrap-components';
+@import 'take-note-details';
+
+/* ──── View Transition API 主题切换动画 ──── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  animation: theme-fade-out 0.2s ease;
+}
+::view-transition-new(root) {
+  animation: theme-fade-in 0.2s ease;
+}
+@keyframes theme-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes theme-fade-in  { from { opacity: 0; } to { opacity: 1; } }
+
+/* ──── CSS Reset & 基础 ──── */
+*,*::before,*::after { box-sizing:border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  margin: 0; padding: 0;
+  font-family: $font-sans; font-size: $fs-base;
+  color: $text-primary; line-height: 1.5;
+  background: $bg-page;
+  min-height: 100vh;
+  @include dark-mode {
+    background: $dark-bg-page;
+    color: $dark-text-primary;
+  }
+}
+#root {
+  min-height: 100vh;
+}
+a { color:$primary; transition:color $dur-fast; }
+a:hover { color:$primary-dark; }
+@include dark-mode {
+  a { color:$primary-light; }
+  a:hover { color:$primary; }
+}
+::selection { background:$primary-100; }
+
+/* ──── 暗黑模式对比度修正 (WCAG AA) ──── */
+@include dark-mode {
+  .text-tertiary, [class*="text-tertiary"] { color: $dark-text-tertiary; }
+  input::placeholder,
+  textarea::placeholder,
+  &::placeholder { color: $dark-text-placeholder; }
+  .text-disabled, [class*="text-disabled"] { color: $dark-text-disabled; }
 }
 
-.custom-active-bg {
-  background-color: #feefc3 !important; /* Set the background color to yellow */
-  color: #202124 !important;
-  cursor: pointer !important;
-}
+.form-control { outline:none!important; box-shadow:none!important; }
 
-.custom-hover-bg:hover {
-  background-color: #f0f0f0 !important; /* Set the hover background color to light yellow */
-  cursor: pointer !important;
-}
-
-.pointer {
-  cursor: pointer !important;
-}
-
-.button {
-  border: none;
-  padding: 10px;
-  text-align: center;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 16px;
-  border-radius: 50%;
-}
-
-.button-click {
-  border: 1px solid magenta;
-}
-
-.para {
-  outline: none !important;
-  box-shadow: none !important;
-  word-break: break-word;
-}
-
-.take-note-card {
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.custom-input {
-  border: 3px solid #ffc107;
-}
-
-.custom-input:focus {
-  outline: none; /* Remove the default outline */
-  box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25); /* Custom yellow shadow */
-  border: 3px solid #ffc107;
-}
-
-.custom-label {
-  margin-left: 13px;
-  color: grey;
-}
-
-.warning-text {
-  margin-left: 3px;
-  width: 100%; /* Ensure warning text takes full width */
-  font-size: 13px; /* Set font size */
-  color: #6c757d; /* Text color */
-}
-
-/* Ensuring background remains white when autocomplete is active */
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
-  background-color: white !important;
-  -webkit-box-shadow: 0 0 0px 1000px white inset !important;
-  box-shadow: 0 0 0px 1000px white inset !important;
-  color: black !important;
-  -webkit-text-fill-color: black !important;
-  transition: background-color 5000s ease-in-out 0s !important;
-}
+.custom-active-bg { background:$primary-50!important; color:$primary!important; }
+.custom-hover-bg:hover { background:$bg-hover!important; cursor:pointer; }
 
 .note-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  grid-gap: 16px; /* Adds space between grid items */
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+  gap:$sp-4; padding:$sp-4;
+  align-items:start;
 }
 
-.note-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+.note-list {
+  display:flex;
+  flex-direction:column;
+  gap:$sp-3; padding:$sp-4;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.note-card-wrap--list {
+  max-height:none !important;
+  
+  .note-card-wrap__text {
+    @include line-clamp(3);
+  }
+  
+  .note-card-wrap__actions {
+    position:relative;
+    bottom:auto; left:auto; right:auto;
+    opacity:1;
+    transform:none;
+    margin-top:$sp-3;
+    background:none;
+    border-top:1px solid $border-light;
+    border-radius:0;
+    padding-top:$sp-3;
+    padding-bottom:0;
+    @include dark-mode {
+      border-color:$dark-border;
+      background:none;
+    }
+  }
+}
+
+.note-card { @include card; display:flex; flex-direction:column; min-height:120px; }
+@include dark-mode {
+  .note-card {
+    background:$dark-bg-surface;
+    border-color:$dark-border;
+  }
 }
 
 .pin-heading {
-  color: #202124;
-  margin-left: 8px;
+  color:$text-secondary; font-size:$fs-xs; font-weight:$fw-semibold;
+  letter-spacing:1px; text-transform:uppercase;
+  margin:$sp-6 0 $sp-2 $sp-2;
 }
 
-.scroll-overflow {
-  max-height: 200px;
-  overflow-y: scroll;
-  overflow-x: hidden;
-}
+.scroll-overflow { max-height:200px; overflow-y:auto; overflow-x:hidden; }
+.custom-scrollbar { @include scrollbar; }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background-color: #f1f1f1; /* Background color of track */
-  border-radius: 10px; /* Rounded borders for the track */
+.custom-input {
+  border:2px solid $border-default; border-radius:$radius-md;
+  transition:border-color $dur-fast, box-shadow $dur-fast;
+  @include dark-mode {
+    background:$dark-bg-surface;
+    color:$dark-text-primary;
+    border-color:$dark-border;
+  }
 }
+.custom-input:focus { border-color:$primary; box-shadow:0 0 0 3px $primary-50; }
 
-/* Target the scrollbar thumb (the draggable part) */
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #c8c8c8; /* Color of the scrollbar thumb */
-  border-radius: 10px; /* Rounded corners for thumb */
-  border: 3px solid #f1f1f1; /* Adds padding effect by showing the track color as the border */
-}
+.content { font-family:$font-sans; font-size:$fs-sm; font-weight:$fw-normal; line-height:1.6; color:$text-primary; }
+.title   { font-family:$font-sans; font-size:$fs-base; font-weight:$fw-bold; line-height:1.4; color:#000; padding-top:$sp-3; }
 
-/* Customize the width of the scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 10px; /* Scrollbar width */
-  height: 5px; /* Scrollbar height for horizontal scrollbars */
+input:-webkit-autofill { -webkit-box-shadow:0 0 0 1000px $bg-surface inset!important; -webkit-text-fill-color:$text-primary!important; }
+@include dark-mode {
+  input:-webkit-autofill { -webkit-box-shadow:0 0 0 1000px $dark-bg-surface inset!important; -webkit-text-fill-color:$dark-text-primary!important; }
 }

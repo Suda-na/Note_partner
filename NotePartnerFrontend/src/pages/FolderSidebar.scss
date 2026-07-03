@@ -1,0 +1,235 @@
+@import '../scss/variables';
+@import '../scss/mixins';
+
+// 文件夹侧边栏样式
+.folder-sidebar {
+  width: 280px;
+  background: $bg-surface;
+  border-radius: $radius-lg;
+  border: 1px solid $border-light;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+  transition: all $dur-normal $ease;
+  
+  @include dark-mode {
+    background: $dark-bg-surface;
+    border-color: $dark-border;
+  }
+  
+  // 侧边栏头部
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $sp-4 $sp-5;
+    background: $bg-surface-variant;
+    border-bottom: 1px solid $border-light;
+    
+    @include dark-mode {
+      background: $dark-bg-hover;
+      border-bottom-color: $dark-border;
+    }
+  }
+  
+  &__title {
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    color: $text-primary;
+    display: flex;
+    align-items: center;
+    gap: $sp-2;
+    
+    @include dark-mode {
+      color: $dark-text-primary;
+    }
+  }
+  
+  &__toggle {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: $radius-md;
+    color: $text-secondary;
+    cursor: pointer;
+    transition: all $dur-fast $ease;
+    
+    &:hover {
+      background: $bg-hover;
+      color: $text-primary;
+    }
+    
+    @include dark-mode {
+      color: $dark-text-secondary;
+      
+      &:hover {
+        background: $dark-bg-hover;
+        color: $dark-text-primary;
+      }
+    }
+  }
+  
+  // 侧边栏内容
+  &__content {
+    padding: $sp-3;
+    max-height: 400px;
+    overflow-y: auto;
+    
+    @include scrollbar;
+  }
+  
+  // 当前路径指示
+  &__current-path {
+    padding: $sp-3 $sp-4;
+    background: $primary-50;
+    border-left: 3px solid $primary;
+    margin-bottom: $sp-3;
+    border-radius: 0 $radius-md $radius-md 0;
+    
+    @include dark-mode {
+      background: rgba($primary, 0.15);
+      border-left-color: $primary-light;
+    }
+  }
+  
+  &__current-label {
+    font-size: $fs-xs;
+    color: $text-secondary;
+    margin-bottom: $sp-1;
+    
+    @include dark-mode {
+      color: $dark-text-secondary;
+    }
+  }
+  
+  &__current-name {
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $text-primary;
+    
+    @include dark-mode {
+      color: $dark-text-primary;
+    }
+  }
+  
+  // 快速操作
+  &__actions {
+    display: flex;
+    gap: $sp-2;
+    padding: $sp-3 $sp-4;
+    border-top: 1px solid $border-light;
+    
+    @include dark-mode {
+      border-top-color: $dark-border;
+    }
+  }
+  
+  &__action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $sp-2;
+    padding: $sp-2 $sp-3;
+    background: transparent;
+    border: 1px solid $border-light;
+    border-radius: $radius-md;
+    color: $text-secondary;
+    font-size: $fs-xs;
+    font-weight: $fw-medium;
+    cursor: pointer;
+    transition: all $dur-fast $ease;
+    
+    &:hover {
+      background: $bg-hover;
+      color: $primary;
+      border-color: $primary;
+    }
+    
+    @include dark-mode {
+      border-color: $dark-border;
+      color: $dark-text-secondary;
+      
+      &:hover {
+        background: $dark-bg-hover;
+        color: $primary-light;
+        border-color: $primary-light;
+      }
+    }
+  }
+  
+  // 折叠状态
+  &--collapsed {
+    width: 60px;
+    
+    .folder-sidebar__header {
+      justify-content: center;
+      padding: $sp-3;
+    }
+    
+    .folder-sidebar__title {
+      display: none;
+    }
+    
+    .folder-sidebar__content {
+      padding: $sp-2;
+      max-height: 300px;
+    }
+    
+    .folder-sidebar__current-path,
+    .folder-sidebar__actions {
+      display: none;
+    }
+  }
+  
+  // 响应式
+  @media (max-width: 768px) {
+    width: 100%;
+    max-width: 300px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform $dur-normal $ease;
+    
+    &--open {
+      transform: translateX(0);
+    }
+    
+    &--collapsed {
+      width: 60px;
+      max-width: 60px;
+      transform: translateX(-60px);
+      
+      &.folder-sidebar--open {
+        transform: translateX(0);
+      }
+    }
+  }
+}
+
+// 移动端遮罩
+.folder-sidebar-overlay {
+  display: none;
+  
+  @media (max-width: 768px) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity $dur-normal $ease;
+    
+    &--visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}

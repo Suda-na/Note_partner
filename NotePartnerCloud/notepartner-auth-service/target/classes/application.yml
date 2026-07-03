@@ -1,0 +1,105 @@
+server:
+  port: 8088
+
+# 本地配置（补充 Nacos 配置中心未管理的配置）
+# 数据库、Redis 等配置由 Nacos 配置中心管理
+
+spring:
+  profiles:
+    include: common
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/notepartner?serverTimezone=Asia/Shanghai&useSSL=false&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:884147}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 60000ms
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+          max-wait: 3000ms
+
+  # 邮件配置
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: ${MAIL_USERNAME:2339408571@qq.com}
+    password: ${MAIL_PASSWORD:qjbkxfwismypebhj}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+# JWT配置（必须与网关一致）
+security:
+  jwt:
+    secret-key: ${JWT_SECRET:notepartner-jwt-secret-key-for-gateway-2024-must-be-at-least-32-bytes}
+    access-expiration-time: 3600000    # 1小时
+    refresh-expiration-time: 604800000 # 7天
+
+# 验证码配置
+verification:
+  code:
+    expire-minutes: 5
+    cooldown-seconds: 60
+    sender: ${MAIL_SENDER:your_email@qq.com}
+
+# Actuator配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+# 日志配置
+logging:
+  level:
+    com.notepartner.auth: DEBUG
+    org.springframework.security: DEBUG
+
+# Sentinel 整合 Feign
+feign:
+  sentinel:
+    enabled: true
+
+# Seata AT 模式：关闭自动数据源代理，使用自定义 DataSourceProxy
+seata:
+  enable-auto-data-source-proxy: false

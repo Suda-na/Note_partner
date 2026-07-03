@@ -1,15 +1,6 @@
-import { PromiseWithKnownReason } from "@reduxjs/toolkit/dist/query/core/buildMiddleware/types";
 import {
   MaybeDrafted,
-  PatchCollection,
 } from "@reduxjs/toolkit/dist/query/core/buildThunks";
-import { QueryFulfilledRejectionReason } from "@reduxjs/toolkit/dist/query/endpointDefinitions";
-import {
-  BaseQueryFn,
-  FetchArgs,
-  FetchBaseQueryError,
-  FetchBaseQueryMeta,
-} from "@reduxjs/toolkit/query";
 import { NotesStateType, UpdateNoteType } from "notetypes";
 
 export const updateDraftNote = (
@@ -34,7 +25,7 @@ export const updatePinNote = (
 ) => {
   draft.notes = draft.notes.map((note) => {
     if (note.id === id) {
-      return { ...note, pinned: !note.pinned };
+      return { ...note, pinned: !note.pinned, archived: false, trashed: false };
     }
     return note;
   });
@@ -42,6 +33,8 @@ export const updatePinNote = (
     draft.notesById[id] = {
       ...draft.notesById[id],
       pinned: !draft.notesById[id].pinned,
+      archived: false,
+      trashed: false,
     };
   }
 };
@@ -113,30 +106,5 @@ export const updateColorNote = (
       ...draft.notesById[id],
       color,
     };
-  }
-};
-
-export const optimisticNoteUpdateHelper = async (
-  queryFulfilled: PromiseWithKnownReason<
-    {
-      data: UpdateNoteType;
-      meta: FetchBaseQueryMeta | undefined;
-    },
-    QueryFulfilledRejectionReason<
-      BaseQueryFn<
-        string | FetchArgs,
-        unknown,
-        FetchBaseQueryError,
-        {},
-        FetchBaseQueryMeta
-      >
-    >
-  >,
-  patchResult: PatchCollection
-) => {
-  try {
-    await queryFulfilled;
-  } catch {
-    patchResult.undo();
   }
 };

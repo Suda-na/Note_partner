@@ -1,0 +1,108 @@
+@import '../../scss/variables'; @import '../../scss/mixins';
+
+.sidebar {
+  position:fixed; top:64px; left:0; bottom:0;
+  width:270px; background:$bg-surface;
+  border-right:1px solid $border-light;
+  transition:width 0.3s $ease; z-index:1020; overflow:hidden;
+  display:flex; flex-direction:column;
+  @include dark-mode {
+    background:$dark-bg-surface;
+    border-right-color:$dark-border;
+  }
+  &--collapsed {
+    width:56px;
+    .sidebar-item__label { display:none; }
+    .sidebar-content { padding:$sp-1; overflow:hidden; }
+  }
+}
+.sidebar-content {
+  flex:1; overflow-y:auto; overflow-x:hidden;
+  padding:$sp-2; @include scrollbar;
+}
+.sidebar-menu { list-style:none; padding:0; margin:0; }
+
+.sidebar-item {
+  display:flex; align-items:center; gap:$sp-3;
+  padding:10px $sp-4; margin:2px 0;
+  border-radius:$radius-full; font-size:$fs-sm; font-weight:$fw-normal;
+  color:$text-secondary; cursor:pointer; border:none; background:transparent;
+  width:100%; text-align:left;
+  transition:all $dur-fast $ease;
+  text-decoration:none;
+  @include dark-mode { color:$dark-text-secondary; }
+  &:hover { background:$bg-hover; color:$text-primary; @include dark-mode { background:$dark-bg-hover; color:$dark-text-primary; } }
+  &--active { background:$primary-50; color:$primary; font-weight:$fw-medium; }
+}
+.sidebar-item__icon { width:20px; height:20px; flex-shrink:0; opacity:0.75; }
+.sidebar-item__label { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+// 用户信息区域
+.sidebar-user {
+  padding:12px 16px;
+  border-top:1px solid $border-light;
+  display:flex; align-items:center; gap:12px;
+  flex-shrink:0;
+  justify-content:flex-start;
+  @include dark-mode {
+    border-top-color:$dark-border;
+  }
+  .sidebar--collapsed & {
+    justify-content:center;
+    padding:12px 8px;
+  }
+}
+.sidebar-user__avatar {
+  width:36px; height:36px; border-radius:50%;
+  background:$primary; color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:600; flex-shrink:0;
+  overflow:hidden;
+  img {
+    width:100%; height:100%; object-fit:cover;
+  }
+}
+.sidebar-user__info {
+  flex:1; min-width:0;
+}
+.sidebar-user__name {
+  font-size:13px; font-weight:600;
+  color:$text-primary;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  @include dark-mode { color:$dark-text-primary; }
+}
+.sidebar-user__role {
+  display:inline-block;
+  font-size:11px; font-weight:500;
+  padding:1px 8px; border-radius:10px;
+  margin-top:2px;
+  &.role--super-admin {
+    background:rgba($danger, 0.1);
+    color:$danger;
+  }
+  &.role--admin {
+    background:rgba($warning, 0.1);
+    color:$warning;
+  }
+  &.role--user {
+    background:rgba($primary, 0.1);
+    color:$primary;
+  }
+}
+.sidebar-user__shortcuts-btn {
+  opacity:0.5;
+  transition:opacity $dur-fast $ease;
+  &:hover {
+    opacity:1;
+    background:$bg-hover;
+  }
+  @include dark-mode {
+    color:$dark-text-secondary;
+    &:hover {
+      background:$dark-bg-hover;
+    }
+  }
+  .sidebar--collapsed & {
+    margin-top:8px;
+  }
+}

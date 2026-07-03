@@ -20,7 +20,15 @@ public enum ResponseErrorUtils {
 	COLLABORATOR_DELETE_ERROR("Error occurred while deleting collaborator "),
 	COLLABORATOR_ADD_ERROR("Error occurred while adding collaborator"), TOKEN_EXPIRED("The JWT token has expired"),
 	JWT_SIGNATURE_INVALID("The JWT signature is invalid"), TOKEN_MISSING_OR_INVALID("Token is missing or invalid"),
-	TOKEN_DELETION_FAILED("Token deletion failed!");
+	TOKEN_DELETION_FAILED("Token deletion failed"),
+	VALIDATION_ERROR("Validation error"),
+	INVALID_IMAGE_TYPE("Invalid image file type"),
+	IMAGE_FILE_TOO_LARGE("Image file size exceeds the limit"),
+	NOTE_ACCESS_DENIED("You do not have permission to access this note"),
+	CONFLICT("Resource conflict"),
+	BAD_REQUEST("Bad request"),
+	CONFIG_VALIDATION_ERROR("Configuration validation error"),
+	BACKUP_FILE_ERROR("Backup file error");
 
 	private final String message;
 

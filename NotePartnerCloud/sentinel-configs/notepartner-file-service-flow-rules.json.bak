@@ -1,0 +1,35 @@
+[
+  {
+    "resource": "uploadImage",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 10,
+    "strategy": 0,
+    "controlBehavior": 0,
+    "burst": 0
+  },
+  {
+    "resource": "uploadAvatar",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 5,
+    "strategy": 0,
+    "controlBehavior": 0
+  },
+  {
+    "resource": "getAvatar",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 100,
+    "strategy": 0,
+    "controlBehavior": 0
+  },
+  {
+    "resource": "proxyFile",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 50,
+    "strategy": 0,
+    "controlBehavior": 0
+  }
+]

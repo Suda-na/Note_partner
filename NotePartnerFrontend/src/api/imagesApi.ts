@@ -1,4 +1,5 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { createBaseQueryWithReauth } from "./baseQueryWithReauth";
 import {
   BASE_URL_V1,
   HTTP_METHODS,
@@ -8,11 +9,7 @@ import {
 
 export const imagesApi = createApi({
   reducerPath: "imagesApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: BASE_URL_V1 + IMAGE_URL,
-    credentials: "include",
-    mode: "cors",
-  }),
+  baseQuery: createBaseQueryWithReauth(BASE_URL_V1 + IMAGE_URL),
   tagTypes: ["Images"],
   endpoints: (builder) => ({
     uploadImage: builder.mutation<string, File>({

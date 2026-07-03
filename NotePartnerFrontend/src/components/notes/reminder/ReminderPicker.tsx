@@ -3,9 +3,17 @@ import AlarmOffOutlinedIcon from "@mui/icons-material/AlarmOffOutlined";
 import AlarmOnOutlinedIcon from "@mui/icons-material/AlarmOnOutlined";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import DateRangeOutlinedIcon from "@mui/icons-material/DateRangeOutlined";
-import { Box, Button, List, ListItemButton, ListItemIcon, ListItemText, Popover } from "@mui/material";
+import NotificationsActiveOutlinedIcon from "@mui/icons-material/NotificationsActiveOutlined";
+import NotificationsOffOutlinedIcon from "@mui/icons-material/NotificationsOffOutlined";
+import { Box, Button, List, ListItemButton, ListItemIcon, ListItemText, Popover, Switch, Tooltip, Typography } from "@mui/material";
 import { DateTime } from "luxon";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import {
+  getNotificationPermission,
+  isNotificationEnabled,
+  requestNotificationPermission,
+  setNotificationEnabled,
+} from "utility/notificationUtils";
 
 interface ReminderPickerProps {
   anchorEl: HTMLElement | null;
@@ -24,10 +32,23 @@ const ReminderPicker: React.FC<ReminderPickerProps> = ({
   const id = open ? "reminder-popover" : undefined;
   const [showCustomPicker, setShowCustomPicker] = useState(false);
   const [customDateTime, setCustomDateTime] = useState("");
+  const [customError, setCustomError] = useState("");
+  const [notificationOn, setNotificationOn] = useState(() => isNotificationEnabled());
+
+  useEffect(() => {
+    setNotificationOn(isNotificationEnabled());
+  }, [open]);
 
   const fmt = "yyyy-MM-dd'T'HH:mm:ss";
 
-  const getTodayTime = () => DateTime.now().plus({ hours: 1 }).toFormat(fmt);
+  const getTodayTime = () => {
+    const dt = DateTime.now().plus({ hours: 1 });
+    // 如果 +1h 后跨天，归到"明天"分类
+    if (!dt.hasSame(DateTime.now(), "day")) {
+      return DateTime.now().plus({ days: 1 }).set({ hour: 9, minute: 0, second: 0 }).toFormat(fmt);
+    }
+    return dt.toFormat(fmt);
+  };
 
   const getTomorrowTime = () =>
     DateTime.now().plus({ days: 1 }).set({ hour: 9, minute: 0, second: 0 }).toFormat(fmt);
@@ -53,10 +74,50 @@ const ReminderPicker: React.FC<ReminderPickerProps> = ({
     onClose();
   };
 
-  const handleCustomConfirm = () => {
+  const handleNotificationToggle = async () => {
+    if (!notificationOn) {
+      // 开启通知：先请求权限
+      const permission = await requestNotificationPermission();
+      if (permission === "granted") {
+        setNotificationEnabled(true);
+        setNotificationOn(true);
+      } else {
+        setNotificationEnabled(false);
+        setNotificationOn(false);
+      }
+    } else {
+      setNotificationEnabled(false);
+      setNotificationOn(false);
+    }
+  };
+
+  const handleReminderSelect = async (value: string) => {
+    // 首次设置提醒时，如果通知未开启，自动请求权限
+    if (value && !isNotificationEnabled() && getNotificationPermission() === "default") {
+      const permission = await requestNotificationPermission();
+      if (permission === "granted") {
+        setNotificationEnabled(true);
+        setNotificationOn(true);
+      }
+    }
+    onReminderSelect(value);
+    onClose();
+  };
+
+  const handleCustomConfirm = async () => {
     if (customDateTime) {
-      const formatted = DateTime.fromISO(customDateTime).toFormat(fmt);
-      onReminderSelect(formatted);
+      const dt = DateTime.fromISO(customDateTime);
+      if (!dt.isValid) {
+        setCustomError("无效的日期时间格式");
+        return;
+      }
+      if (dt < DateTime.now()) {
+        setCustomError("提醒时间不能早于当前时间");
+        return;
+      }
+      setCustomError("");
+      const formatted = dt.toFormat(fmt);
+      await handleReminderSelect(formatted);
     }
     setShowCustomPicker(false);
     setCustomDateTime("");
@@ -147,17 +208,22 @@ const ReminderPicker: React.FC<ReminderPickerProps> = ({
           <input
             type="datetime-local"
             value={customDateTime}
-            onChange={(e) => setCustomDateTime(e.target.value)}
+            onChange={(e) => { setCustomDateTime(e.target.value); setCustomError(""); }}
             style={{
               width: "100%",
               padding: "8px 12px",
-              border: "1px solid #dadce0",
+              border: customError ? "1px solid #d32f2f" : "1px solid #dadce0",
               borderRadius: "4px",
               fontSize: "14px",
               outline: "none",
               color: "#202124",
             }}
           />
+          {customError && (
+            <Typography fontSize="12px" color="#d32f2f" sx={{ mt: 0.5 }}>
+              {customError}
+            </Typography>
+          )}
           <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 2, gap: 1 }}>
             <Button
               size="small"
@@ -198,8 +264,7 @@ const ReminderPicker: React.FC<ReminderPickerProps> = ({
                 } else if (option.isRemove) {
                   handleRemoveReminder();
                 } else {
-                  onReminderSelect(option.value);
-                  onClose();
+                  handleReminderSelect(option.value);
                 }
               }}
               sx={{
@@ -226,6 +291,65 @@ const ReminderPicker: React.FC<ReminderPickerProps> = ({
               />
             </ListItemButton>
           ))}
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              mx: 1,
+              mt: 1,
+              px: 1,
+              py: 0.5,
+              borderRadius: "8px",
+              "&:hover": {
+                backgroundColor: "rgba(0, 0, 0, 0.04)",
+              },
+            }}
+          >
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <ListItemIcon sx={{ minWidth: "32px" }}>
+                {notificationOn ? (
+                  <NotificationsActiveOutlinedIcon />
+                ) : (
+                  <NotificationsOffOutlinedIcon />
+                )}
+              </ListItemIcon>
+              <ListItemText
+                primary={
+                  <Tooltip
+                    title={
+                      getNotificationPermission() === "denied"
+                        ? "浏览器通知权限已被拒绝，请在浏览器设置中允许通知"
+                        : "开启后，提醒到期时会弹出浏览器通知"
+                    }
+                    placement="top"
+                  >
+                    <Typography fontSize="14px" color="#202124">
+                      浏览器通知
+                    </Typography>
+                  </Tooltip>
+                }
+                secondary={
+                  getNotificationPermission() === "denied"
+                    ? "权限已拒绝"
+                    : notificationOn
+                    ? "已开启"
+                    : "未开启"
+                }
+                secondaryTypographyProps={{
+                  fontSize: "12px",
+                  color: getNotificationPermission() === "denied" ? "#d32f2f" : "#5f6368",
+                }}
+              />
+            </Box>
+            <Switch
+              size="small"
+              checked={notificationOn}
+              onChange={handleNotificationToggle}
+              disabled={getNotificationPermission() === "denied"}
+              color="primary"
+            />
+          </Box>
         </List>
       )}
     </Popover>

@@ -1,0 +1,23 @@
+@import '../../scss/variables'; @import '../../scss/mixins';
+
+.navbar-custom {
+  position:fixed; top:0; left:0; right:0; height:64px; z-index:1030;
+  @include glass;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  @include dark-mode {
+    background:rgba(32,32,32,0.85);
+    border-bottom-color:rgba(255,255,255,0.06);
+  }
+}
+.navbar-inner {
+  display:flex; align-items:center; justify-content:space-between;
+  height:100%; padding:0 $sp-4;
+}
+.navbar-left { display:flex; align-items:center; gap:$sp-3; flex:1; }
+.navbar-right { display:flex; align-items:center; gap:2px; }
+.theme-toggle-btn {
+  color: $text-secondary;
+  transition: color $dur-fast, transform $dur-fast;
+  &:hover { color: $primary; transform: rotate(15deg); }
+  @include dark-mode { color: $dark-text-secondary; &:hover { color: #FBBF24; } }
+}

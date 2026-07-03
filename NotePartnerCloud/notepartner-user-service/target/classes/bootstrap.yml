@@ -1,0 +1,80 @@
+spring:
+  application:
+    name: notepartner-user-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  cloud:
+    nacos:
+      # 注册中心
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+        namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+        group: NOTEPARTNER_GROUP
+
+      # 配置中心
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+        namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+        group: NOTEPARTNER_GROUP
+        file-extension: yml
+
+        # 共享配置（所有服务共用）
+        shared-configs:
+          - data-id: common-dev.yml
+            group: NOTEPARTNER_GROUP
+            refresh: true
+
+        # 动态刷新
+        refresh-enabled: true
+
+    # Sentinel 流量控制
+    sentinel:
+      transport:
+        dashboard: ${SENTINEL_DASHBOARD:localhost:8090}
+        port: 28721
+      eager: true
+      datasource:
+        flow:
+          nacos:
+            server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+            namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+            data-id: ${spring.application.name}-flow-rules.json
+            group-id: NOTEPARTNER_GROUP
+            rule-type: flow
+        degrade:
+          nacos:
+            server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+            namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+            data-id: ${spring.application.name}-degrade-rules.json
+            group-id: NOTEPARTNER_GROUP
+            rule-type: degrade
+
+# ===== Seata 分布式事务 =====
+seata:
+  enabled: false
+  application-id: ${spring.application.name}
+  tx-service-group: user-service-tx-group
+  service:
+    vgroup-mapping:
+      user-service-tx-group: default
+  registry:
+    type: nacos
+    nacos:
+      application: seata-server
+      server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+      namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+      group: NOTEPARTNER_GROUP
+      # Nacos 未开启鉴权，无需用户名密码
+      # username: nacos
+      # password: nacos
+  config:
+    type: nacos
+    nacos:
+      server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+      namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+      group: NOTEPARTNER_GROUP
+      data-id: seataServer.properties
+      # Nacos 未开启鉴权，无需用户名密码
+      # username: nacos
+      # password: nacos

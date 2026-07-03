@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: notepartner-ai-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+        namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+        group: NOTEPARTNER_GROUP
+      config:
+        server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+        namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+        group: NOTEPARTNER_GROUP
+        file-extension: yml
+        shared-configs:
+          - data-id: common-dev.yml
+            group: NOTEPARTNER_GROUP
+            refresh: true
+        refresh-enabled: true
+
+    # Sentinel 流量控制
+    sentinel:
+      transport:
+        dashboard: ${SENTINEL_DASHBOARD:localhost:8090}
+        port: 28725
+      eager: true
+      datasource:
+        flow:
+          nacos:
+            server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+            namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+            data-id: ${spring.application.name}-flow-rules.json
+            group-id: NOTEPARTNER_GROUP
+            rule-type: flow
+        degrade:
+          nacos:
+            server-addr: ${NACOS_SERVER_ADDR:192.168.148.1:8848}
+            namespace: ${NACOS_NAMESPACE:8fa004fa-993a-4cf7-868c-0e1292ccfb4b}
+            data-id: ${spring.application.name}-degrade-rules.json
+            group-id: NOTEPARTNER_GROUP
+            rule-type: degrade

@@ -5,15 +5,16 @@ export type UserDetailsType = {
   fullName: string;
   email: string;
   status: "ACTIVE" | "INACTIVE";
+  role: number;
   createdAt: string;
   updatedAt: string;
   profilePicture: string | null;
 };
 
 export type UsersInitialStateType = {
-  collaboratorCreateLoading: Boolean;
+  collaboratorCreateLoading: boolean;
   collaboratorCreateError: string;
-  usersFetchLoading: Boolean;
+  usersFetchLoading: boolean;
   usersFetchError: string;
 };
 
@@ -22,7 +23,7 @@ export type UsersStoreInitialStateType = UsersInitialStateType & {
   collaboratorArray: UpdateCollaboratorType[];
   newCollaboratorArray: UpdateCollaboratorType[];
   currentCollaborator: CreateCollaboratorType;
-  allUsers: UserDto[];
+  allUsers: UserDetailsType[];
 };
 
 export type DisplayCollaboratorTypes = {

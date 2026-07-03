@@ -26,12 +26,6 @@ export const getAllNotesByUser = () => {
   });
 };
 
-export const getAllLabelNotesByUser = () => {
-  return axios.get(BASE_URL_V1 + NOTE_URL + LABEL_URL + "/all", {
-    withCredentials: true,
-  });
-};
-
 export const getAllNotesByLabelIds = () => {
   return axios.get(BASE_URL_V1 + NOTE_URL + LABEL_URL + "/all", {
     withCredentials: true,

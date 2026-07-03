@@ -1,0 +1,3 @@
+com\notepartner\gateway\GatewayApplication.class
+com\notepartner\gateway\filter\GlobalLogFilter.class
+com\notepartner\gateway\filter\AuthFilter.class

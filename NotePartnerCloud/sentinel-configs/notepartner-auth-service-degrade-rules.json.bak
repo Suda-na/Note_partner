@@ -1,0 +1,132 @@
+[
+  {
+    "resource": "login",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 1000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 10,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "register",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 2000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 5,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "refreshToken",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 0.2,
+    "timeWindow": 30,
+    "minRequestAmount": 20,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "validate",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 0.1,
+    "timeWindow": 30,
+    "minRequestAmount": 50,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "changePassword",
+    "limitApp": "default",
+    "grade": 2,
+    "count": 3,
+    "timeWindow": 60,
+    "minRequestAmount": 3,
+    "statIntervalMs": 1000
+  },
+  {
+    "resource": "bindPhone",
+    "limitApp": "default",
+    "grade": 2,
+    "count": 3,
+    "timeWindow": 60,
+    "minRequestAmount": 3,
+    "statIntervalMs": 1000
+  },
+  {
+    "resource": "sendCode",
+    "limitApp": "default",
+    "grade": 2,
+    "count": 5,
+    "timeWindow": 60,
+    "minRequestAmount": 5,
+    "statIntervalMs": 1000
+  },
+  {
+    "resource": "logout",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 0.1,
+    "timeWindow": 30,
+    "minRequestAmount": 10,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "profile",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 0.2,
+    "timeWindow": 30,
+    "minRequestAmount": 20,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "adminLogin",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 1000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 5,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "adminSignup",
+    "limitApp": "default",
+    "grade": 0,
+    "count": 2000,
+    "slowRatioThreshold": 0.5,
+    "timeWindow": 30,
+    "minRequestAmount": 3,
+    "statIntervalMs": 2000
+  },
+  {
+    "resource": "todayLoginCount",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 0.3,
+    "timeWindow": 30,
+    "minRequestAmount": 5,
+    "statIntervalMs": 1000
+  },
+  {
+    "resource": "todayUniqueUsers",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 0.3,
+    "timeWindow": 30,
+    "minRequestAmount": 5,
+    "statIntervalMs": 1000
+  },
+  {
+    "resource": "activeTokens",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 0.3,
+    "timeWindow": 30,
+    "minRequestAmount": 5,
+    "statIntervalMs": 1000
+  }
+]

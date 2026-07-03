@@ -5,8 +5,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AccountStatusException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import com.notepartner.exceptions.auth.TokenDeletionException;
 import com.notepartner.exceptions.auth.TokenExpiredException;
 import com.notepartner.exceptions.auth.TokenMissingOrInvalidException;
@@ -20,14 +22,18 @@ import com.notepartner.exceptions.notes.CollaboratorAlreadyExistException;
 import com.notepartner.exceptions.notes.CollaboratorDoesNotExistException;
 import com.notepartner.exceptions.notes.CollaboratorNotAddedException;
 import com.notepartner.exceptions.notes.CollaboratorNotDeletedException;
+import com.notepartner.exceptions.notes.InvalidImageException;
 import com.notepartner.exceptions.notes.NoteNotFoundException;
 import com.notepartner.exceptions.notes.NoteNotPersistedException;
 import com.notepartner.exceptions.notes.NoteNotUpdatedException;
 import com.notepartner.exceptions.notes.NotesNotFoundException;
+import com.notepartner.exceptions.notes.NoteAccessDeniedException;
 import com.notepartner.exceptions.users.RegistrationException;
 import com.notepartner.exceptions.users.UserAlreadyExistException;
 import com.notepartner.exceptions.users.UserNotDeletedException;
 import com.notepartner.exceptions.users.UserNotFoundException;
+import com.notepartner.exceptions.ConflictException;
+import com.notepartner.exceptions.AdminBadRequestException;
 import com.notepartner.responses.ErrorResponse;
 import com.notepartner.utility.ResponseErrorUtils;
 import io.jsonwebtoken.security.SignatureException;
@@ -43,6 +49,15 @@ public class GlobalExceptionController {
 		return ResponseEntity.status(status).body(errorResponse);
 	}
 
+	@ExceptionHandler(value = MethodArgumentNotValidException.class)
+	public ResponseEntity<ErrorResponse> handleValidationException(MethodArgumentNotValidException exp) {
+		String errorMessage = exp.getBindingResult().getFieldErrors().stream()
+				.map(error -> error.getDefaultMessage())
+				.findFirst()
+				.orElse("请求参数验证失败");
+		return buildErrorResponse(HttpStatus.BAD_REQUEST, ResponseErrorUtils.VALIDATION_ERROR, errorMessage);
+	}
+
 	@ExceptionHandler(value = BadCredentialsException.class)
 	public ResponseEntity<ErrorResponse> handleBadCredentialsException(BadCredentialsException exp) {
 		return buildErrorResponse(HttpStatus.UNAUTHORIZED, ResponseErrorUtils.USERNAME_OR_PASSWORD_INCORRECT,
@@ -56,7 +71,7 @@ public class GlobalExceptionController {
 
 	@ExceptionHandler(value = AccessDeniedException.class)
 	public ResponseEntity<ErrorResponse> handleAccessDeniedException(AccessDeniedException exp) {
-		return buildErrorResponse(HttpStatus.UNAUTHORIZED, ResponseErrorUtils.NOT_AUTHORIZED_TO_ACCESS,
+		return buildErrorResponse(HttpStatus.FORBIDDEN, ResponseErrorUtils.NOT_AUTHORIZED_TO_ACCESS,
 				exp.getMessage());
 	}
 
@@ -89,6 +104,11 @@ public class GlobalExceptionController {
 	@ExceptionHandler(value = NoteNotFoundException.class)
 	public ResponseEntity<ErrorResponse> noteNotFoundException(NoteNotFoundException exp) {
 		return buildErrorResponse(HttpStatus.NOT_FOUND, ResponseErrorUtils.NOTE_NOT_FOUND, exp.getMessage());
+	}
+
+	@ExceptionHandler(value = NoteAccessDeniedException.class)
+	public ResponseEntity<ErrorResponse> noteAccessDeniedException(NoteAccessDeniedException exp) {
+		return buildErrorResponse(HttpStatus.FORBIDDEN, ResponseErrorUtils.NOTE_ACCESS_DENIED, exp.getMessage());
 	}
 
 	@ExceptionHandler(value = NotesNotFoundException.class)
@@ -173,12 +193,49 @@ public class GlobalExceptionController {
 
 	@ExceptionHandler(value = TokenExpiredException.class)
 	public ResponseEntity<ErrorResponse> handleTokenExpiredException(TokenExpiredException exp) {
-		return buildErrorResponse(HttpStatus.FORBIDDEN, ResponseErrorUtils.TOKEN_EXPIRED, exp.getMessage());
+		return buildErrorResponse(HttpStatus.UNAUTHORIZED, ResponseErrorUtils.TOKEN_EXPIRED, exp.getMessage());
 	}
 
 	@ExceptionHandler(value = TokenDeletionException.class)
 	public ResponseEntity<ErrorResponse> handleTokenDeletionException(TokenDeletionException exp) {
 		return buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, ResponseErrorUtils.TOKEN_DELETION_FAILED,
+				exp.getMessage());
+	}
+
+	@ExceptionHandler(value = InvalidImageException.class)
+	public ResponseEntity<ErrorResponse> handleInvalidImageException(InvalidImageException exp) {
+		return buildErrorResponse(HttpStatus.BAD_REQUEST, ResponseErrorUtils.INVALID_IMAGE_TYPE, exp.getMessage());
+	}
+
+	@ExceptionHandler(value = MaxUploadSizeExceededException.class)
+	public ResponseEntity<ErrorResponse> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException exp) {
+		return buildErrorResponse(HttpStatus.BAD_REQUEST, ResponseErrorUtils.IMAGE_FILE_TOO_LARGE,
+				"File size exceeds the maximum limit of 10MB");
+	}
+
+	@ExceptionHandler(value = ConflictException.class)
+	public ResponseEntity<ErrorResponse> handleConflictException(ConflictException exp) {
+		log.warn("Conflict: {}", exp.getMessage());
+		return buildErrorResponse(HttpStatus.CONFLICT, ResponseErrorUtils.CONFLICT, exp.getMessage());
+	}
+
+	@ExceptionHandler(value = AdminBadRequestException.class)
+	public ResponseEntity<ErrorResponse> handleAdminBadRequestException(AdminBadRequestException exp) {
+		log.warn("Admin bad request: {}", exp.getMessage());
+		return buildErrorResponse(HttpStatus.BAD_REQUEST, ResponseErrorUtils.BAD_REQUEST, exp.getMessage());
+	}
+
+	@ExceptionHandler(value = IllegalArgumentException.class)
+	public ResponseEntity<ErrorResponse> handleIllegalArgumentException(IllegalArgumentException exp) {
+		log.warn("Bad request: {}", exp.getMessage());
+		return buildErrorResponse(HttpStatus.BAD_REQUEST, ResponseErrorUtils.BAD_REQUEST,
+				exp.getMessage());
+	}
+
+	@ExceptionHandler(value = RuntimeException.class)
+	public ResponseEntity<ErrorResponse> handleRuntimeException(RuntimeException exp) {
+		log.error("Unhandled RuntimeException", exp);
+		return buildErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR, ResponseErrorUtils.INTERNAL_SERVER_ERROR,
 				exp.getMessage());
 	}
 

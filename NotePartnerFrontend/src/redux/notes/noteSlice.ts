@@ -160,13 +160,18 @@ const noteSlice = createSlice({
         state.hasLabelIds = hasLabelIds;
         state.hasReminderIds = hasReminderIds;
         state.error = "";
-        console.log("Sol note");
       })
       .addCase(fetchNotes.rejected, (state, action) => {
         state.loading = false;
         state.notesById = {};
+        state.allIds = [];
+        state.pinnedIds = [];
+        state.archiveIds = [];
+        state.othersIds = [];
+        state.trashIds = [];
+        state.hasLabelIds = [];
+        state.hasReminderIds = [];
         state.error = action.error.message ?? "Failed to fetch notes";
-        console.log("Rejected note");
       })
 
       .addCase(createNote.pending, (state) => {
@@ -197,20 +202,6 @@ const noteSlice = createSlice({
         state.notesByLabelIdError =
           action.error.message ?? "Failed to fetch notes with labelIds";
       })
-
-      // .addCase(fetchNotesByLabel.pending, (state) => {
-      //   state.notesByLabelIdLoading = true;
-      // })
-      // .addCase(fetchNotesByLabel.fulfilled, (state, action) => {
-      //   state.notesByLabelIdLoading = false;
-      //   state.notesByLabelId[state.labelId] = action.payload;
-      //   state.notesByLabelIdError = "";
-      // })
-      // .addCase(fetchNotesByLabel.rejected, (state, action) => {
-      //   state.notesByLabelIdLoading = false;
-      //   state.notesByLabelIdError =
-      //     action.error.message ?? "Failed to fetch notes with labels";
-      // })
 
       .addCase(updateNote.pending, (state) => {
         state.noteUpdateLoading = true;
@@ -293,16 +284,23 @@ const noteSlice = createSlice({
       .addCase(updateTrashForNote.fulfilled, (state, action) => {
         state.noteUpdateLoading = false;
         state.updatedNote = action.payload;
-        state.trashIds.unshift(action.payload.id);
-        state.pinnedIds = state.pinnedIds.filter(
-          (id) => id !== action.payload.id
-        );
-        state.othersIds = state.othersIds.filter(
-          (id) => id !== action.payload.id
-        );
-        state.archiveIds = state.trashIds.filter(
-          (id) => id !== action.payload.id
-        );
+        if (action.payload.trashed) {
+          state.trashIds.unshift(action.payload.id);
+          state.pinnedIds = state.pinnedIds.filter(
+            (id) => id !== action.payload.id
+          );
+          state.othersIds = state.othersIds.filter(
+            (id) => id !== action.payload.id
+          );
+          state.archiveIds = state.archiveIds.filter(
+            (id) => id !== action.payload.id
+          );
+        } else {
+          state.othersIds.unshift(action.payload.id);
+          state.trashIds = state.trashIds.filter(
+            (id) => id !== action.payload.id
+          );
+        }
 
         state.noteUpdateError = "";
       })
@@ -338,7 +336,7 @@ const noteSlice = createSlice({
       })
       .addCase(addCollaborator.rejected, (state, action) => {
         state.noteUpdateLoading = false;
-        state.noteUpdateError = action.error.message ?? "Some problem occured";
+        state.noteUpdateError = (action.payload as string) ?? action.error.message ?? "添加协作者失败";
         state.updatedNote = {} as UpdateNoteType;
       })
 
@@ -354,7 +352,7 @@ const noteSlice = createSlice({
       })
       .addCase(deleteCollaborator.rejected, (state, action) => {
         state.noteUpdateLoading = false;
-        state.noteUpdateError = action.error.message ?? "Some problem occured";
+        state.noteUpdateError = (action.payload as string) ?? action.error.message ?? "移除协作者失败";
         state.updatedNote = {} as UpdateNoteType;
       })
 
@@ -399,13 +397,3 @@ export const {
   setCollaboratorUpdateError,
 } = noteSlice.actions;
 export default noteSlice.reducer;
-
-// transformById(state) {
-//   state.byIdTransformObject = state.pinnedAndOthersNotes.reduce(
-//     (acc, note) => {
-//       acc[note.id] = note;
-//       return acc;
-//     },
-//     {} as ByIdTransformObjectType
-//   );
-// },

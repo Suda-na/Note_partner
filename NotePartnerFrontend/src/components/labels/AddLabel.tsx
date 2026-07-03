@@ -1,3 +1,4 @@
+
 import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
 import DoneIcon from "@mui/icons-material/Done";
 import LabelImportantTwoToneIcon from "@mui/icons-material/LabelImportantTwoTone";
@@ -49,7 +50,7 @@ const AddLabel = () => {
               className="input-group-text bg-white bg-opacity-75"
               id="basic-addon1"
             >
-              <Tooltip title={" 创建"}>
+              <Tooltip title="创建">
                 <IconButton type="submit">
                   <DoneIcon
                     style={{
@@ -85,7 +86,7 @@ const AddLabel = () => {
               id="basic-addon1"
             >
               {" "}
-              <Tooltip title={" 取消"}>
+              <Tooltip title="取消">
                 <IconButton onClick={handleCloseClick}>
                   <CloseOutlinedIcon
                     style={{

@@ -43,10 +43,18 @@ const labelSlice = createSlice({
       state.labels.unshift(state.createdLabelObject);
     },
     updateCurrentLabel(state, action) {
-      state.labels.splice(action.payload, 1, state.updateLabelObject);
+      const labelId = action.payload;
+      const index = state.labels.findIndex((label: UpdateLabelType) => label.id === labelId);
+      if (index !== -1) {
+        state.labels.splice(index, 1, state.updateLabelObject);
+      }
     },
     deleteCurrentLabel(state, action) {
-      state.labels.splice(action.payload, 1);
+      const labelId = action.payload;
+      const index = state.labels.findIndex((label: UpdateLabelType) => label.id === labelId);
+      if (index !== -1) {
+        state.labels.splice(index, 1);
+      }
     },
     insertNewLabelInNote(state, action) {
       state.labelArray.unshift(action.payload);

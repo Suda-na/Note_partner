@@ -1,9 +1,9 @@
 package com.notepartner.controllers;
 
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,55 +16,49 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.notepartner.dto.LabelDto;
 import com.notepartner.entities.User;
-import com.notepartner.responses.SuccessResponse;
+import com.notepartner.common.result.R;
 import com.notepartner.services.LabelService;
-import com.notepartner.services.UserService;
 import com.notepartner.utility.ResponseSuccessUtils;
 
-import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 
 @RequestMapping("${app.api.prefix}/label")
 @RestController
-@CrossOrigin(origins = "${allowed.origin}", allowedHeaders = "*", allowCredentials = "true")
 public class LabelController {
 
-	@Autowired
-	private LabelService labelService;
+	private final LabelService labelService;
 
-	@Autowired
-	private UserService userService;
+	public LabelController(LabelService labelService) {
+		this.labelService = labelService;
+	}
+
+	// 步骤 4：所有端点统一使用 @AuthenticationPrincipal 替代 getUserFromHttpRequest
 
 	@PostMapping("/create")
-	public ResponseEntity<SuccessResponse> createLabel(@RequestBody LabelDto labelDto, HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<LabelDto>> createLabel(@Valid @RequestBody LabelDto labelDto,
+			@AuthenticationPrincipal User user) {
 		LabelDto newLabelDto = labelService.createNewLabel(labelDto, user);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.LABEL_PERSIST_SUCCESS, newLabelDto));
+		return ResponseEntity.ok().body(R.ok(newLabelDto, ResponseSuccessUtils.LABEL_PERSIST_SUCCESS));
 	}
 
 	@PutMapping("/update")
-	public ResponseEntity<SuccessResponse> updateLabel(@RequestBody LabelDto labelDto, HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<LabelDto>> updateLabel(@Valid @RequestBody LabelDto labelDto,
+			@AuthenticationPrincipal User user) {
 		LabelDto updatedLabelDto = labelService.editLabel(labelDto, user);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.LABEL_UPDATE_SUCCESS, updatedLabelDto));
+		return ResponseEntity.ok().body(R.ok(updatedLabelDto, ResponseSuccessUtils.LABEL_UPDATE_SUCCESS));
 	}
 
 	@GetMapping("/all")
-	public ResponseEntity<SuccessResponse> getAllLabelsByUser(HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<List<LabelDto>>> getAllLabelsByUser(@AuthenticationPrincipal User user) {
 		List<LabelDto> labelList = labelService.getLabelsByUser(user);
-		return ResponseEntity.ok().body(
-				new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.LABEL_FETCHING_SUCCESS, labelList));
+		return ResponseEntity.ok().body(R.ok(labelList, ResponseSuccessUtils.LABEL_FETCHING_SUCCESS));
 	}
 
 	@DeleteMapping("/delete")
-	public ResponseEntity<SuccessResponse> deleteLabelByUser(@RequestParam("id") Long labelId,
-			HttpServletRequest httpRequest) {
-		User user = userService.getUserFromHttpRequest(httpRequest);
+	public ResponseEntity<R<Boolean>> deleteLabelByUser(@RequestParam("id") Long labelId,
+			@AuthenticationPrincipal User user) {
 		boolean isDeleted = labelService.deleteLabel(labelId, user);
-		return ResponseEntity.ok()
-				.body(new SuccessResponse(HttpStatus.OK.value(), ResponseSuccessUtils.LABEL_DELETE_SUCCESS, isDeleted));
+		return ResponseEntity.ok().body(R.ok(isDeleted, ResponseSuccessUtils.LABEL_DELETE_SUCCESS));
 	}
 
 }

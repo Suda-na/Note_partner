@@ -11,6 +11,7 @@ type ListItemContentProps = {
   onRemoveListItem: (index: number) => void;
   onToggleListItem: (index: number) => void;
   onChangeListItem: (index: number, content: string) => void;
+  readOnly?: boolean;
 };
 
 const ListItemContent = ({
@@ -20,6 +21,7 @@ const ListItemContent = ({
   onRemoveListItem,
   onToggleListItem,
   onChangeListItem,
+  readOnly = false,
 }: ListItemContentProps) => {
   const lastInputRef = useRef<HTMLInputElement>(null);
 
@@ -53,12 +55,14 @@ const ListItemContent = ({
         >
           <Checkbox
             checked={item.done}
+            disabled={readOnly}
             onChange={() => onToggleListItem(index)}
             size="small"
             sx={{
               padding: "4px",
               color: "#5f6368",
               "&.Mui-checked": { color: "#5f6368" },
+              cursor: readOnly ? "default" : "pointer",
             }}
           />
           <TextField
@@ -66,21 +70,24 @@ const ListItemContent = ({
             fullWidth
             placeholder="列表项..."
             value={item.content}
+            disabled={readOnly}
             onChange={(e) => onChangeListItem(index, e.target.value)}
             onKeyDown={(e) => handleKeyDown(e as KeyboardEvent<HTMLInputElement>, index)}
             inputRef={index === listItems.length - 1 ? lastInputRef : null}
             InputProps={{
               disableUnderline: true,
+              readOnly: readOnly,
               style: {
                 fontSize: "14px",
                 textDecoration: item.done ? "line-through" : "none",
                 color: item.done ? "#9aa0a6" : "#202124",
                 backgroundColor: color,
+                cursor: readOnly ? "default" : "text",
               },
             }}
             sx={{ marginLeft: "4px" }}
           />
-          {listItems.length > 1 && (
+          {!readOnly && listItems.length > 1 && (
             <IconButton
               size="small"
               onClick={() => onRemoveListItem(index)}
@@ -91,18 +98,20 @@ const ListItemContent = ({
           )}
         </div>
       ))}
-      <div style={{ display: "flex", alignItems: "center", marginTop: "4px" }}>
-        <IconButton
-          size="small"
-          onClick={onAddListItem}
-          sx={{ padding: "4px" }}
-        >
-          <AddIcon sx={{ fontSize: "18px", color: "#5f6368" }} />
-        </IconButton>
-        <span style={{ fontSize: "13px", color: "#5f6368", marginLeft: "4px" }}>
-          添加列表项
-        </span>
-      </div>
+      {!readOnly && (
+        <div style={{ display: "flex", alignItems: "center", marginTop: "4px" }}>
+          <IconButton
+            size="small"
+            onClick={onAddListItem}
+            sx={{ padding: "4px" }}
+          >
+            <AddIcon sx={{ fontSize: "18px", color: "#5f6368" }} />
+          </IconButton>
+          <span style={{ fontSize: "13px", color: "#5f6368", marginLeft: "4px" }}>
+            添加列表项
+          </span>
+        </div>
+      )}
     </div>
   );
 };

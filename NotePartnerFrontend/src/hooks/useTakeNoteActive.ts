@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
 export const useTakeNoteActive = () => {
-  const [isTakeNoteActive, setIsTakeNoteActive] = useState<Boolean>(true);
+  const [isTakeNoteActive, setIsTakeNoteActive] = useState<boolean>(true);
 
   const toggleTakeNoteActive = () => {
     setIsTakeNoteActive((prev) => !prev);

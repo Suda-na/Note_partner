@@ -28,7 +28,7 @@ import lombok.experimental.SuperBuilder;
 @EntityListeners(AuditingEntityListener.class)
 public class ListItems extends CommonFields {
 
-	@Column(length = Integer.MAX_VALUE)
+	@Column(columnDefinition = "TEXT")
 	private String content;
 
 	@ManyToOne

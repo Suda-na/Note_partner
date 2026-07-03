@@ -9,11 +9,13 @@ export type UpdateCollaboratorType = CreateCollaboratorType & Id;
 
 export type CollaboratorPropsType = {
   collaborator: CreateCollaboratorType | UpdateCollaboratorType;
+  onRemove?: (email: string) => void;
 };
 
 export type CreateCollaboratorType = {
   name: string;
   email: string;
+  profilePicture?: string;
 };
 
 export type ListItemType = {
@@ -21,42 +23,65 @@ export type ListItemType = {
   content: string;
   done: boolean;
   orderIndex: number;
+  createdAt: string | null;
+  updatedAt: string | null;
+};
+
+export type NoteFolderType = {
+  id: number;
+  name: string;
+  parentId: number | null;
+  userId: number;
+  sortOrder: number;
   createdAt: string;
   updatedAt: string;
 };
+
+export type CreateNoteFolderType = Omit<NoteFolderType, "id" | "createdAt" | "updatedAt">;
+
+export type UpdateNoteFolderType = Partial<CreateNoteFolderType> & Id;
+
+export type NoteFolderTreeType = NoteFolderType & { children?: NoteFolderTreeType[] };
 
 export type CreateNoteType = {
   title: string;
   content: string;
   images: string[];
-  trashed: Boolean;
-  archived: Boolean;
-  pinned: Boolean;
+  trashed: boolean;
+  archived: boolean;
+  pinned: boolean;
   color: string;
-  reminder: string;
-  createdAt: string;
-  updatedAt: string;
+  reminder: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
   listItems: ListItemType[];
   labelSet: CreateLabelType[];
   collaboratorList: CreateCollaboratorType[];
+  folderId?: number;
 };
 
 export type UpdateNoteType = {
   title: string;
   content: string;
   images: string[];
-  trashed: Boolean;
-  archived: Boolean;
-  pinned: Boolean;
+  trashed: boolean;
+  archived: boolean;
+  pinned: boolean;
   color: string;
-  reminder: string;
-  createdAt: string;
-  updatedAt: string;
+  reminder: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
   createdBy: UpdateCollaboratorType;
   updatedBy: UpdateCollaboratorType;
   listItems: ListItemType[];
   labelSet: UpdateLabelType[];
   collaboratorList: UpdateCollaboratorType[];
+  folderId?: number;
+  // 列表 API 返回的轻量级字段（NoteListDto）
+  hasListItems?: boolean;
+  hasImages?: boolean;
+  contentPreview?: string;
+  commonNoteId?: number;
 } & Id;
 
 export type UpdateNote = CreateNoteType & Id;
@@ -67,7 +92,7 @@ export type NoteCardPropsType = {
 
 export type ModalNotePropsType = {
   noteCardValues: UpdateNoteType;
-  isUpdateCardActive: Boolean;
+  isUpdateCardActive: boolean;
   handleNoteCardClose: (event: React.MouseEvent<HTMLElement>) => void;
 };
 
@@ -111,7 +136,7 @@ export type TakeNotePropsType = {
 export interface CommonNoteProps extends ReactNodeHOCProps {}
 
 export interface TakeNoteContextType {
-  isTakeNoteActive: Boolean;
+  isTakeNoteActive: boolean;
   toggleTakeNoteActive: () => void;
 }
 
@@ -120,13 +145,13 @@ export interface TakeNoteContextProps extends ReactNodeHOCProps {}
 // Redux Store types for Notes
 
 export type NoteInitialStateType = {
-  loading: Boolean;
+  loading: boolean;
   error: string;
-  createdNoteLoading: Boolean;
+  createdNoteLoading: boolean;
   createdNoteError: string;
-  notesByLabelIdLoading: Boolean;
+  notesByLabelIdLoading: boolean;
   notesByLabelIdError: string;
-  noteUpdateLoading: Boolean;
+  noteUpdateLoading: boolean;
   noteUpdateError: string;
 };
 
@@ -174,4 +199,13 @@ export type AllCategoriesNotesType = {
 export type NotesStateType = {
   notes: UpdateNoteType[];
   notesById: { [id: number]: UpdateNoteType };
+  pagination?: PaginationStateType;
+};
+
+export type PaginationStateType = {
+  currentPage: number;
+  pageSize: number;
+  totalElements: number;
+  totalPages: number;
+  hasNext: boolean;
 };

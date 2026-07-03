@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+      </profile>
+      <profile name="Annotation profile for NotePartnerCloud" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$PROJECT_DIR$/../../../java/apache-maven-3.9.9/repo/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar" />
+        </processorPath>
+        <module name="notepartner-auth-service" />
+        <module name="notepartner-note-service" />
+        <module name="notepartner-common" />
+        <module name="notepartner-label-service" />
+        <module name="notepartner-ai-service" />
+        <module name="notepartner-file-service" />
+        <module name="notepartner-admin-service" />
+        <module name="notepartner-user-service" />
+        <module name="notepartner-gateway" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="NotePartnerCloud" options="-parameters" />
+      <module name="notepartner-admin-service" options="-parameters" />
+      <module name="notepartner-ai-service" options="-parameters" />
+      <module name="notepartner-auth-service" options="-parameters" />
+      <module name="notepartner-common" options="-parameters" />
+      <module name="notepartner-file-service" options="-parameters" />
+      <module name="notepartner-gateway" options="-parameters" />
+      <module name="notepartner-label-service" options="-parameters" />
+      <module name="notepartner-note-service" options="-parameters" />
+      <module name="notepartner-user-service" options="-parameters" />
+    </option>
+  </component>
+</project>

@@ -22,7 +22,7 @@ export interface ReactNodeHOCProps {
   children: ReactNode;
 }
 export interface ThemeContextType {
-  isDarkMode: Boolean;
+  isDarkMode: boolean;
   toggleTheme: () => void;
 }
 
@@ -30,8 +30,8 @@ export interface NoteContextType {
   noteData: CreateNoteType;
   handleChange: (event: {
     target: {
-      name: any;
-      value: any;
+      name: string;
+      value: string | boolean | number | string[] | null;
     };
   }) => void;
   changeColorClick: (color: string) => void;
@@ -43,7 +43,8 @@ export interface NoteContextType {
   reminderAnchorEl: HTMLElement | null;
   handleReminderClose: () => void;
   handleReminderSelect: (reminder: string) => void;
-  isListNote: Boolean;
+  resetNoteData: () => void;
+  isListNote: boolean;
   onAddListItem: () => void;
   onRemoveListItem: (index: number) => void;
   onToggleListItem: (index: number) => void;
@@ -52,43 +53,52 @@ export interface NoteContextType {
   onImageAddClick: () => void;
   onImageChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onImageRemove: (index: number) => void;
-  imageUploading: Boolean;
+  imageUploading: boolean;
+  imageError: string | null;
 }
 
-export interface UpdateNoteContextType {
-  loading: Boolean;
+export interface NoteDataContextType {
+  loading: boolean;
   activeCard: NoteCardType;
-  isUpdateCardActive: Boolean;
-  changeActiveCard: (cardType: NoteCardType) => void;
-  noteRef: React.RefObject<HTMLDivElement>;
-  pinIconRef: React.RefObject<HTMLDivElement>;
-  iconsRef: React.RefObject<HTMLDivElement>;
+  isUpdateCardActive: boolean;
   noteData: UpdateNoteType;
+  isArchived: boolean;
   loggedInUserData: AuthResponse;
+  isListNote: boolean;
+  activeMenu: string;
+  reminderAnchorEl: HTMLElement | null;
+  isOpenColorTooltip: boolean;
+  isOpenMoreTooltip: boolean;
+  imageUploading: boolean;
+  imageError: string | null;
+  fetchError: string | null;
+  copySuccess: boolean;
+}
+
+export interface NoteActionsContextType {
+  changeActiveCard: (cardType: NoteCardType) => void;
   onModalPinClick: () => void;
-  isListNote: Boolean;
-  onLabelRemoveClick: (id: numder) => void;
+  onLabelRemoveClick: (id: number) => void;
   handleChange: (event: {
     target: {
-      name: any;
-      value: any;
+      name: string;
+      value: string | boolean | number | string[] | null;
     };
   }) => void;
-  handleNoteSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  handleNoteSubmit: (event: FormEvent<HTMLFormElement>, options?: { closeAfterSave?: boolean }) => void;
   onLabelAddIconClick: () => void;
   onCheckboxIconClick: () => void;
   onAddListItem: () => void;
   onRemoveListItem: (index: number) => void;
   onToggleListItem: (index: number) => void;
+  onToggleListItemAndUpdate?: (index: number) => void;
   onChangeListItem: (index: number, content: string) => void;
-  activeMenu: string;
   changeColorClick: (color: string) => void;
   onDeleteClick: () => void;
-  colorPaletteRef: React.RefObject<HTMLDivElement>;
+  onPermanentDeleteClick: () => void;
   onPinClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
   onCollaboratorClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
   onReminderClick: (event?: React.MouseEvent<HTMLElement>) => void;
-  reminderAnchorEl: HTMLElement | null;
   handleReminderClose: () => void;
   handleReminderSelect: (reminder: string) => void;
   onArchiveClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
@@ -100,17 +110,25 @@ export interface UpdateNoteContextType {
   handleColorTooltipOpen: () => void;
   handleMoreTooltipClose: () => void;
   handleMoreTooltipOpen: () => void;
-  isOpenColorTooltip: Boolean;
-  isOpenMoreTooltip: Boolean;
-  checkForChange: () => Boolean;
-  getEditedDate: () => any;
+  checkForChange: () => boolean;
+  getEditedDate: () => string;
   handleAddLabel: () => void;
-  imageInputRef: React.RefObject<HTMLInputElement>;
   onImageAddClick: () => void;
   onImageChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onImageRemove: (index: number) => void;
-  imageUploading: Boolean;
+  onCopyNote: () => void;
+  setCopySuccess: (value: boolean) => void;
 }
+
+export interface NoteUIContextType {
+  noteRef: React.RefObject<HTMLDivElement>;
+  pinIconRef: React.RefObject<HTMLDivElement>;
+  iconsRef: React.RefObject<HTMLDivElement>;
+  colorPaletteRef: React.RefObject<HTMLDivElement>;
+  imageInputRef: React.RefObject<HTMLInputElement>;
+}
+
+export interface UpdateNoteContextType extends NoteDataContextType, NoteActionsContextType, NoteUIContextType {}
 
 export interface NoteContextProps extends ReactNodeHOCProps {}
 
@@ -130,10 +148,10 @@ export type GlobalInitialStateType = {
 
 export type GlobalStoreInitialStateType = GlobalInitialStateType & {
   activeMenu: string;
-  isUpdating: Boolean;
-  isSideBarCollapsed: Boolean;
-  isMenuBarCollapsed: Boolean;
-  isGridView: Boolean;
+  isUpdating: boolean;
+  isSideBarCollapsed: boolean;
+  isMenuBarCollapsed: boolean;
+  isGridView: boolean;
 };
 
 type AddLabelIconProps = {
@@ -142,8 +160,8 @@ type AddLabelIconProps = {
 
 export type QueryStatesType = {
   notes: AllCategoriesNotesType;
-  isLoading: Boolean;
-  isError: Boolean;
-  isFetching: Boolean;
+  isLoading: boolean;
+  isError: boolean;
+  isFetching: boolean;
   error: FetchBaseQueryError | SerializedError | undefined;
 };

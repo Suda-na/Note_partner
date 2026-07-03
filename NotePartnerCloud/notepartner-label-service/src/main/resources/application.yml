@@ -1,0 +1,80 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: notepartner-label-service
+
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/notepartner?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:884147}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        use_sql_comments: true
+
+  # Redis配置
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 4
+      timeout: 60000ms
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+          max-wait: 3000ms
+
+  # 缓存配置（使用Caffeine本地缓存）
+  cache:
+    type: simple
+
+  # Jackson配置
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+    time-zone: Asia/Shanghai
+
+# 日志配置
+logging:
+  level:
+    com.notepartner.label: DEBUG
+    org.hibernate.SQL: INFO
+
+# 应用自定义配置
+app:
+  api:
+    prefix: /api/v1
+
+# 缓存配置
+cache:
+  prefix: "label-service:"
+
+# Sentinel 整合 Feign
+feign:
+  sentinel:
+    enabled: true
+
+# Seata AT 模式：关闭自动数据源代理，使用自定义 DataSourceProxy
+seata:
+  enable-auto-data-source-proxy: false
